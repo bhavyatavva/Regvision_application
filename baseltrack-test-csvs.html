@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BaselTrack | Data Ingestion Test CSV Downloads</title>
+  <link rel="icon" href="images/logo.png">
+  <style>
+    :root {
+      --brand: #4A1626;
+      --primary: #9A2B4B;
+      --primary-hover: #7D213B;
+      --bg: #FAF5EC;
+      --card: #FFFFFF;
+      --surface: #FFFDF8;
+      --line: #E6D9C3;
+      --text: #231C1A;
+      --muted: #6E625B;
+      --ok-bg: #ECFDF3;
+      --ok-fg: #166534;
+      --warn-bg: #FEF2F2;
+      --warn-fg: #991B1B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 26px rgba(74, 22, 38, 0.06);
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img { width: 38px; height: 38px; object-fit: contain; }
+    .brand h1 { font-size: 20px; color: var(--brand); }
+    .brand p { font-size: 13px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover { background: #F4EBDD; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(74, 22, 38, 0.05);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-head h2 {
+      font-size: 15.5px;
+      color: var(--brand);
+      word-break: break-word;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    pre {
+      background: #FAF7F2;
+      border: 1px solid #ECE0CC;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 11px;
+      overflow-x: auto;
+      max-height: 145px;
+      color: #2B2220;
+    }
+    .card-foot {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #231C1A;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="images/logo.png" alt="BaselTrack" onerror="this.style.display='none'">
+        <div>
+          <h1>Data Ingestion — Test CSV Files (BRD &amp; UI Aligned)</h1>
+          <p>Ready for Data Ingestion → File Upload / API Integration (.csv only) → Data Quality → Basel IV Calculations</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a href="workspace.html" class="btn">← Open Workspace</a>
+        <button type="button" class="btn btn-primary" id="downloadAllBtn">Download All 5 CSVs</button>
+      </div>
+    </header>
+
+    <section class="grid" id="csvGrid"></section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CSV_FILES = [
+        {
+          filename: "RWA_Exposures_Q4_2026.csv",
+          badge: "Valid · RWA (12 rows)",
+          badgeClass: "badge-ok",
+          description: "Credit, Market & Operational Risk exposures across HDFC Bank, ICICI Bank & SBI (Oct & Nov 2026). Matches RWA UI risk weights & categories.",
+          content: `exposure_id,source_id,feed_id,bank_name,reporting_period,business_date,risk_category,exposure_type,exposure_amount,risk_weight_pct,currency
+EXP-RWA-001,SRC002,FD002,HDFC Bank,Oct 2026,2026-11-10,Credit Risk,Corporate Loans,1000,75,INR
+EXP-RWA-002,SRC003,FD003,HDFC Bank,Oct 2026,2026-11-10,Market Risk,Trading Book,300,50,INR
+EXP-RWA-003,SRC001,FD005,HDFC Bank,Oct 2026,2026-11-10,Operational Risk,Business Operations,250,50,INR
+EXP-RWA-004,SRC002,FD002,ICICI Bank,Oct 2026,2026-11-10,Credit Risk,Corporate Loans,1400,75,INR
+EXP-RWA-005,SRC003,FD003,ICICI Bank,Oct 2026,2026-11-10,Market Risk,Trading Book,420,50,INR
+EXP-RWA-006,SRC001,FD005,ICICI Bank,Oct 2026,2026-11-10,Operational Risk,Business Operations,310,50,INR
+EXP-RWA-007,SRC002,FD002,SBI,Oct 2026,2026-11-10,Credit Risk,Corporate Loans,2200,75,INR
+EXP-RWA-008,SRC003,FD003,SBI,Oct 2026,2026-11-10,Market Risk,Trading Book,600,50,INR
+EXP-RWA-009,SRC001,FD005,SBI,Oct 2026,2026-11-10,Operational Risk,Business Operations,480,50,INR
+EXP-RWA-010,SRC002,FD002,HDFC Bank,Nov 2026,2026-11-20,Credit Risk,Corporate Loans,1150,75,INR
+EXP-RWA-011,SRC003,FD003,HDFC Bank,Nov 2026,2026-11-20,Market Risk,Trading Book,340,50,INR
+EXP-RWA-012,SRC001,FD005,HDFC Bank,Nov 2026,2026-11-20,Operational Risk,Business Operations,260,50,INR`
+        },
+        {
+          filename: "Liquidity_LCR_NSFR_Q4_2026.csv",
+          badge: "Valid · Liquidity (6 rows)",
+          badgeClass: "badge-ok",
+          description: "HQLA, Cash Outflows, Cash Inflows, Available & Required Stable Funding + liquidity_bucket for LCR and NSFR calculations.",
+          content: `record_id,source_id,feed_id,bank_name,reporting_period,business_date,liquidity_bucket,hqla,cash_outflows,cash_inflows,available_stable_funding,required_stable_funding,currency
+LIQ-REC-001,SRC003,FD003,HDFC Bank,Oct 2026,2026-11-10,0-30 Days Level 1 HQLA,5000,5200,1000,4500,4150,INR
+LIQ-REC-002,SRC003,FD003,ICICI Bank,Oct 2026,2026-11-10,0-30 Days Level 1 HQLA,6200,5800,1200,5400,4900,INR
+LIQ-REC-003,SRC003,FD003,SBI,Oct 2026,2026-11-10,0-30 Days Level 1 HQLA,9500,8400,1900,8200,7400,INR
+LIQ-REC-004,SRC003,FD003,HDFC Bank,Nov 2026,2026-11-20,0-30 Days Level 1 HQLA,5300,5400,1100,4750,4300,INR
+LIQ-REC-005,SRC003,FD003,ICICI Bank,Nov 2026,2026-11-20,0-30 Days Level 1 HQLA,6450,5950,1250,5600,5050,INR
+LIQ-REC-006,SRC003,FD003,SBI,Nov 2026,2026-11-20,0-30 Days Level 1 HQLA,9800,8600,2000,8500,7600,INR`
+        },
+        {
+          filename: "Capital_Adequacy_Q4_2026.csv",
+          badge: "Valid · Capital (6 rows)",
+          badgeClass: "badge-ok",
+          description: "CET1, Additional Tier 1, and Tier 2 capital components for Tier 1 Capital, Total Capital, CET1 Ratio, Tier 1 Ratio & CAR.",
+          content: `record_id,source_id,feed_id,bank_name,reporting_period,business_date,cet1_capital,additional_tier1_capital,tier2_capital,currency
+CAP-REC-001,SRC004,FD004,HDFC Bank,Oct 2026,2026-11-10,800,100,200,INR
+CAP-REC-002,SRC004,FD004,ICICI Bank,Oct 2026,2026-11-10,1050,150,250,INR
+CAP-REC-003,SRC004,FD004,SBI,Oct 2026,2026-11-10,1650,220,380,INR
+CAP-REC-004,SRC004,FD004,HDFC Bank,Nov 2026,2026-11-20,840,110,210,INR
+CAP-REC-005,SRC004,FD004,ICICI Bank,Nov 2026,2026-11-20,1100,150,260,INR
+CAP-REC-006,SRC004,FD004,SBI,Nov 2026,2026-11-20,1720,230,400,INR`
+        },
+        {
+          filename: "Leverage_Exposure_Q4_2026.csv",
+          badge: "Valid · Leverage (6 rows)",
+          badgeClass: "badge-ok",
+          description: "On-Balance Sheet, Off-Balance Sheet, Derivative & SFT exposures for Total Exposure Measure and Leverage Ratio.",
+          content: `record_id,source_id,feed_id,bank_name,reporting_period,business_date,on_balance_sheet_exposure,off_balance_sheet_exposure,derivative_exposure,sft_exposure,currency
+LEV-REC-001,SRC001,FD005,HDFC Bank,Oct 2026,2026-11-10,15000,3000,1000,1000,INR
+LEV-REC-002,SRC001,FD005,ICICI Bank,Oct 2026,2026-11-10,18500,3600,1200,1100,INR
+LEV-REC-003,SRC001,FD005,SBI,Oct 2026,2026-11-10,28000,5200,1800,1600,INR
+LEV-REC-004,SRC001,FD005,HDFC Bank,Nov 2026,2026-11-20,15400,3100,1050,1050,INR
+LEV-REC-005,SRC001,FD005,ICICI Bank,Nov 2026,2026-11-20,19000,3700,1250,1150,INR
+LEV-REC-006,SRC001,FD005,SBI,Nov 2026,2026-11-20,28800,5400,1850,1650,INR`
+        },
+        {
+          filename: "DQ_Negative_Validation_Test.csv",
+          badge: "Negative Test · DQ Failure (6 rows)",
+          badgeClass: "badge-warn",
+          description: "Contains 2 valid rows + 4 invalid rows (missing business_date, negative exposure_amount, missing liquidity_bucket, missing exposure_type & invalid risk_weight_pct > 1250) to test DQ blocking & Revalidation.",
+          content: `exposure_id,source_id,feed_id,bank_name,reporting_period,business_date,risk_category,exposure_type,exposure_amount,risk_weight_pct,liquidity_bucket,hqla,currency
+DQ-PASS-001,SRC002,FD002,HDFC Bank,Oct 2026,2026-11-10,Credit Risk,Corporate Loans,1000,75,0-30 Days Level 1 HQLA,5000,INR
+DQ-FAIL-001,SRC002,FD002,HDFC Bank,Oct 2026,,Credit Risk,Corporate Loans,950,75,0-30 Days Level 1 HQLA,5000,INR
+DQ-FAIL-002,SRC003,FD003,ICICI Bank,Oct 2026,2026-11-10,Market Risk,Trading Book,-450,50,0-30 Days Level 1 HQLA,6200,INR
+DQ-FAIL-003,SRC003,FD003,SBI,Oct 2026,2026-11-10,Liquidity Risk,HQLA Portfolio,1200,20,,9500,INR
+DQ-FAIL-004,SRC001,FD005,HDFC Bank,Nov 2026,2026-11-20,Operational Risk,,300,1800,0-30 Days Level 1 HQLA,5300,INR
+DQ-PASS-002,SRC002,FD002,ICICI Bank,Oct 2026,2026-11-10,Credit Risk,Corporate Loans,1400,75,0-30 Days Level 1 HQLA,6200,INR`
+        }
+      ];
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
+      }
+
+      function downloadCsv(file) {
+        const blob = new Blob([file.content + "\n"], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = file.filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      const grid = document.getElementById("csvGrid");
+      grid.innerHTML = CSV_FILES.map((file, idx) => `
+        <article class="card">
+          <div class="card-head">
+            <h2>${file.filename}</h2>
+            <span class="badge ${file.badgeClass}">${file.badge}</span>
+          </div>
+          <p class="meta">${file.description}</p>
+          <pre>${file.content.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre>
+          <div class="card-foot">
+            <a class="btn" href="sample-data/${file.filename}" download="${file.filename}">Direct Link</a>
+            <button type="button" class="btn btn-primary" data-dl="${idx}">Download CSV</button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-dl]");
+        if (!btn) return;
+        const file = CSV_FILES[Number(btn.dataset.dl)];
+        if (file) {
+          downloadCsv(file);
+          showToast("Downloaded " + file.filename);
+        }
+      });
+
+      document.getElementById("downloadAllBtn").addEventListener("click", () => {
+        CSV_FILES.forEach((file, i) => {
+          setTimeout(() => downloadCsv(file), i * 180);
+        });
+        showToast("Downloading all 5 BaselTrack test CSV files...");
+      });
+    })();
+  </script>
+</body>
+</html>

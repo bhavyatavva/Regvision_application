@@ -1,0 +1,6 @@
+{
+  "name": "BaselTrack",
+  "description": "Basel IV regulatory reporting operations, data ingestion, validation, calculation, reconciliation, and governance workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

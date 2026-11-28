@@ -1,0 +1,11 @@
+target/
+.classpath
+.project
+.settings/
+*.class
+*.war
+*.ear
+*.log
+.DS_Store
+Thumbs.db
+src/main/resources/db.local.properties

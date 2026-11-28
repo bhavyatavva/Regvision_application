@@ -1,0 +1,690 @@
+#dataIngestionApp {
+  --di-brand: var(--brand, #4A1626);
+  --di-primary: var(--primary, #9A2B4B);
+  --di-primary-hover: var(--primary-hover, #7A2039);
+  --di-bg: var(--bg, #FAF5EC);
+  --di-surface: var(--surface, #FFFDF8);
+  --di-surface-alt: var(--surface-alt, #F4EBDD);
+  --di-card: var(--card, #FFFFFF);
+  --di-text: var(--text, #2B2220);
+  --di-muted: var(--muted, #7A6E66);
+  --di-border: var(--line, #E9DDC8);
+  --di-gold: var(--gold, #C9962B);
+  --di-green: var(--success, #16877A);
+  --di-red: var(--danger, #C74747);
+  --di-amber: var(--warning, #B77927);
+  --di-shadow: var(--shadow, 0 12px 32px rgba(74, 22, 38, 0.08));
+
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: var(--di-text);
+  animation: diScreenIn 0.22s ease;
+}
+
+@keyframes diScreenIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#dataIngestionApp * {
+  box-sizing: border-box;
+}
+
+#dataIngestionApp .di-app {
+  width: 100%;
+}
+
+#dataIngestionApp .di-main {
+  width: 100%;
+  padding: 4px 0 16px;
+}
+
+#dataIngestionApp .di-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+#dataIngestionApp .di-breadcrumb {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--di-muted);
+}
+
+#dataIngestionApp .di-breadcrumb strong {
+  color: var(--di-primary);
+  font-weight: 700;
+}
+
+#dataIngestionApp .di-topbar h1 {
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  margin: 6px 0 0;
+  color: var(--di-text);
+}
+
+#dataIngestionApp .di-page-desc {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--di-muted);
+}
+
+#dataIngestionApp .di-top-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#dataIngestionApp .di-period,
+#dataIngestionApp .di-user-chip {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--di-card);
+  border: 1px solid var(--di-border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--di-text);
+}
+
+#dataIngestionApp .di-status-pill {
+  padding: 8px 12px;
+  background: #E4F3EF;
+  color: #147D70;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* SIX ASSIGNED FEATURES NAV */
+#dataIngestionApp .di-module-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px;
+  background: var(--di-card);
+  border: 1px solid var(--di-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(74, 22, 38, 0.035);
+  margin-bottom: 20px;
+}
+
+#dataIngestionApp .di-nav-item {
+  color: var(--di-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+#dataIngestionApp .di-nav-item span {
+  font-size: 14px;
+  line-height: 1;
+}
+
+#dataIngestionApp .di-nav-item:hover {
+  background: var(--di-surface-alt);
+  color: var(--di-primary);
+}
+
+#dataIngestionApp .di-nav-item.active {
+  background: var(--di-primary);
+  color: #ffffff;
+  border-color: var(--di-primary);
+  box-shadow: 0 4px 12px rgba(154, 43, 75, 0.2);
+}
+
+/* SCREEN SWITCHING */
+#dataIngestionApp .di-screen {
+  display: none;
+}
+
+#dataIngestionApp .di-screen.active {
+  display: block;
+  animation: diScreenIn 0.22s ease;
+}
+
+/* KPI */
+#dataIngestionApp .di-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+#dataIngestionApp .di-kpi-card {
+  background: var(--di-card);
+  padding: 18px 19px;
+  border: 1px solid var(--di-border);
+  border-radius: 13px;
+  box-shadow: var(--di-shadow);
+}
+
+#dataIngestionApp .di-kpi-card span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--di-muted);
+}
+
+#dataIngestionApp .di-kpi-card h2 {
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 10px 0 4px;
+  font-variant-numeric: tabular-nums;
+  color: var(--di-text);
+}
+
+#dataIngestionApp .di-kpi-card small {
+  font-size: 10px;
+  color: var(--di-muted);
+}
+
+/* CONTENT */
+#dataIngestionApp .di-content-card {
+  background: var(--di-card);
+  border: 1px solid var(--di-border);
+  border-radius: 13px;
+  padding: 23px;
+  margin-bottom: 20px;
+  box-shadow: var(--di-shadow);
+}
+
+#dataIngestionApp .di-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+#dataIngestionApp .di-section-heading h2 {
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-block;
+  margin: 0 0 0 8px;
+  color: var(--di-text);
+}
+
+#dataIngestionApp .di-section-heading p {
+  color: var(--di-muted);
+  font-size: 11px;
+  margin: 7px 0 0;
+}
+
+#dataIngestionApp .di-section-number {
+  color: var(--di-primary);
+  background: #F6E3E7;
+  padding: 5px 8px;
+  font-size: 10px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+/* BUTTONS */
+#dataIngestionApp button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+#dataIngestionApp .di-primary-btn,
+#dataIngestionApp .di-secondary-btn {
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+#dataIngestionApp .di-primary-btn {
+  background: var(--di-primary);
+  color: #ffffff;
+}
+
+#dataIngestionApp .di-primary-btn:hover {
+  background: var(--di-primary-hover);
+}
+
+#dataIngestionApp .di-secondary-btn {
+  background: var(--di-surface);
+  border-color: var(--di-border);
+  color: var(--di-primary);
+}
+
+#dataIngestionApp .di-secondary-btn:hover {
+  background: var(--di-surface-alt);
+  border-color: var(--di-primary);
+}
+
+#dataIngestionApp .di-full-btn {
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* TABLE */
+#dataIngestionApp .di-table-wrap {
+  overflow-x: auto;
+}
+
+#dataIngestionApp table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 650px;
+}
+
+#dataIngestionApp th {
+  background: var(--di-surface-alt);
+  color: var(--di-muted);
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  padding: 12px 12px;
+}
+
+#dataIngestionApp td {
+  border-bottom: 1px solid var(--di-border);
+  padding: 13px 12px;
+  font-size: 11px;
+  color: var(--di-text);
+  font-variant-numeric: tabular-nums;
+}
+
+#dataIngestionApp tbody tr:hover {
+  background: var(--di-surface);
+}
+
+#dataIngestionApp tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+#dataIngestionApp .di-badge {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+#dataIngestionApp .di-badge.success {
+  background: #E4F3EF;
+  color: #147D70;
+}
+
+#dataIngestionApp .di-badge.failed {
+  background: #F9E9EA;
+  color: #C74747;
+}
+
+#dataIngestionApp .di-badge.warning {
+  background: #FBF1DF;
+  color: #946018;
+}
+
+#dataIngestionApp .di-badge.neutral {
+  background: var(--di-surface-alt);
+  color: var(--di-muted);
+}
+
+#dataIngestionApp .di-table-action {
+  color: var(--di-primary);
+  background: transparent;
+  border: none;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 6px;
+}
+
+#dataIngestionApp .di-table-action:hover {
+  text-decoration: underline;
+  color: var(--di-primary-hover);
+}
+
+/* SCHEDULE */
+#dataIngestionApp .di-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+#dataIngestionApp .di-schedule-box {
+  background: var(--di-surface);
+  padding: 17px;
+  border-radius: 10px;
+  border: 1px solid var(--di-border);
+}
+
+#dataIngestionApp .di-schedule-box span,
+#dataIngestionApp .di-schedule-box small {
+  display: block;
+  color: var(--di-muted);
+  font-size: 10px;
+}
+
+#dataIngestionApp .di-schedule-box h3 {
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 9px 0;
+  color: var(--di-brand);
+}
+
+#dataIngestionApp .di-action-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#dataIngestionApp .di-action-row label {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#dataIngestionApp select,
+#dataIngestionApp input {
+  padding: 10px;
+  border: 1px solid var(--di-border);
+  border-radius: 8px;
+  background: var(--di-surface);
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--di-text);
+  outline: none;
+}
+
+#dataIngestionApp select:focus,
+#dataIngestionApp input:focus {
+  border-color: var(--di-primary);
+  background: var(--di-card);
+}
+
+#dataIngestionApp .di-message {
+  font-size: 11px;
+  color: var(--di-green);
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+#dataIngestionApp .di-message.di-error {
+  color: var(--di-red);
+}
+
+/* UPLOAD */
+#dataIngestionApp .di-upload-area {
+  border: 1.5px dashed #D8C4AA;
+  background: var(--di-surface);
+  border-radius: 11px;
+  padding: 30px;
+  text-align: center;
+}
+
+#dataIngestionApp .di-upload-icon {
+  font-size: 32px;
+  color: var(--di-primary);
+  margin-bottom: 10px;
+}
+
+#dataIngestionApp .di-upload-area h3 {
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 15px;
+  margin: 0;
+  color: var(--di-text);
+}
+
+#dataIngestionApp .di-upload-area p {
+  color: var(--di-muted);
+  font-size: 11px;
+  margin: 8px 0 15px;
+}
+
+#dataIngestionApp .di-upload-area .di-message {
+  color: var(--di-green);
+  margin: 12px 0 0;
+}
+
+#dataIngestionApp .di-upload-area .di-message.di-error {
+  color: var(--di-red);
+}
+
+#dataIngestionApp .di-upload-area input {
+  max-width: 240px;
+  margin-right: 8px;
+}
+
+#dataIngestionApp .di-api-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 16px;
+  padding: 17px;
+  background: var(--di-surface);
+  border: 1px solid var(--di-border);
+  border-radius: 10px;
+}
+
+#dataIngestionApp .di-api-panel strong {
+  font-size: 12px;
+  color: var(--di-text);
+}
+
+#dataIngestionApp .di-api-panel p {
+  font-size: 10px;
+  color: var(--di-muted);
+  margin: 5px 0 0;
+}
+
+#dataIngestionApp .di-warning {
+  background: #FBF1DF;
+  color: #946018;
+}
+
+/* DASHBOARD */
+#dataIngestionApp .di-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+#dataIngestionApp .di-dashboard-panel {
+  background: var(--di-surface);
+  border: 1px solid var(--di-border);
+  border-radius: 10px;
+  padding: 19px;
+}
+
+#dataIngestionApp .di-dashboard-panel h3 {
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 13px;
+  margin: 0 0 17px;
+  color: var(--di-text);
+}
+
+#dataIngestionApp .di-distribution-row {
+  margin: 13px 0;
+}
+
+#dataIngestionApp .di-distribution-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-bottom: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+#dataIngestionApp .di-progress {
+  height: 7px;
+  background: var(--di-surface-alt);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#dataIngestionApp .di-progress span {
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--di-primary), var(--di-gold));
+  transition: width 0.25s ease;
+}
+
+#dataIngestionApp .di-activity-item {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--di-border);
+  font-size: 10px;
+}
+
+#dataIngestionApp .di-activity-item:last-child {
+  border-bottom: none;
+}
+
+#dataIngestionApp .di-activity-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--di-text);
+}
+
+#dataIngestionApp .di-activity-item small {
+  color: var(--di-muted);
+}
+
+/* MODAL */
+#dataIngestionApp .di-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 12, 21, 0.58);
+  z-index: 1200;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+#dataIngestionApp .di-modal.show {
+  display: flex;
+}
+
+#dataIngestionApp .di-modal-box {
+  width: 100%;
+  max-width: 430px;
+  background: var(--di-card);
+  border: 1px solid var(--di-border);
+  border-radius: 15px;
+  padding: 27px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(74, 22, 38, 0.22);
+}
+
+#dataIngestionApp .di-modal-box h2 {
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 18px;
+  margin: 0 0 20px;
+  color: var(--di-brand);
+}
+
+#dataIngestionApp .di-modal-box label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  margin: 13px 0 7px;
+  color: var(--di-text);
+}
+
+#dataIngestionApp .di-modal-box input,
+#dataIngestionApp .di-modal-box select {
+  width: 100%;
+}
+
+#dataIngestionApp .di-close-btn {
+  position: absolute;
+  right: 17px;
+  top: 12px;
+  background: transparent;
+  border: none;
+  font-size: 25px;
+  color: var(--di-muted);
+}
+
+#dataIngestionApp .di-close-btn:hover {
+  color: var(--di-primary);
+}
+
+#dataIngestionApp .di-footer {
+  padding: 14px 5px 4px;
+  color: var(--di-muted);
+  font-size: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  #dataIngestionApp .di-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  #dataIngestionApp .di-topbar,
+  #dataIngestionApp .di-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #dataIngestionApp .di-dashboard-grid,
+  #dataIngestionApp .di-schedule-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #dataIngestionApp .di-api-panel {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 520px) {
+  #dataIngestionApp .di-kpi-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  #dataIngestionApp .di-kpi-card {
+    padding: 12px;
+  }
+
+  #dataIngestionApp .di-kpi-card h2 {
+    font-size: 21px;
+  }
+
+  #dataIngestionApp .di-content-card {
+    padding: 15px;
+  }
+
+  #dataIngestionApp .di-footer {
+    flex-direction: column;
+  }
+}

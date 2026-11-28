@@ -1,0 +1,7 @@
+exposure_id,source_id,feed_id,bank_name,reporting_period,business_date,risk_category,exposure_type,exposure_amount,risk_weight_pct,liquidity_bucket,hqla,currency
+DQ-PASS-001,SRC002,FD002,HDFC Bank,Oct 2026,2026-11-10,Credit Risk,Corporate Loans,1000,75,0-30 Days Level 1 HQLA,5000,INR
+DQ-FAIL-001,SRC002,FD002,HDFC Bank,Oct 2026,,Credit Risk,Corporate Loans,950,75,0-30 Days Level 1 HQLA,5000,INR
+DQ-FAIL-002,SRC003,FD003,ICICI Bank,Oct 2026,2026-11-10,Market Risk,Trading Book,-450,50,0-30 Days Level 1 HQLA,6200,INR
+DQ-FAIL-003,SRC003,FD003,SBI,Oct 2026,2026-11-10,Liquidity Risk,HQLA Portfolio,1200,20,,9500,INR
+DQ-FAIL-004,SRC001,FD005,HDFC Bank,Nov 2026,2026-11-20,Operational Risk,,300,1800,0-30 Days Level 1 HQLA,5300,INR
+DQ-PASS-002,SRC002,FD002,ICICI Bank,Oct 2026,2026-11-10,Credit Risk,Corporate Loans,1400,75,0-30 Days Level 1 HQLA,6200,INR

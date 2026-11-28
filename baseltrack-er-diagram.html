@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BaselTrack | Crow's Foot ER Diagram (All 8 Modules)</title>
+  <link rel="icon" href="images/logo.png">
+  <style>
+    :root {
+      --brand: #4A1626;
+      --primary: #9A2B4B;
+      --primary-hover: #7A2039;
+      --bg: #FAF5EC;
+      --surface: #FFFDF8;
+      --surface-alt: #F4EBDD;
+      --card: #FFFFFF;
+      --text: #231C1A;
+      --muted: #6E625B;
+      --line: #E6D9C3;
+      --gold: #C9962B;
+      --shadow: 0 14px 36px rgba(74, 22, 38, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(74, 22, 38, 0.06);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: -0.02em;
+    }
+    .brand small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+      transform: translateY(-1px);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(154, 43, 75, 0.22);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+    .btn-gold {
+      background: #4A1626;
+      border-color: #4A1626;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(74, 22, 38, 0.2);
+    }
+    .btn-gold:hover {
+      background: #360E1B;
+      border-color: #360E1B;
+      color: #fff;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 16px 20px 28px;
+    }
+
+    /* TOOLBAR */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(74, 22, 38, 0.03);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1 1 auto;
+    }
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+    .tab:hover {
+      background: var(--surface-alt);
+      color: var(--brand);
+    }
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(154, 43, 75, 0.22);
+    }
+    .tab .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .tab.active .dot {
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+    }
+
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      width: 210px;
+      padding: 7px 10px 7px 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--text);
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 9px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 3px;
+    }
+    .zoom-btn {
+      border: none;
+      background: transparent;
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .zoom-btn:hover { background: var(--surface-alt); }
+    .zoom-label {
+      min-width: 44px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    /* INFO STRIP */
+    .info-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .legend strong { color: var(--brand); }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .badge-chip {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .badge-pk { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+    .badge-fk { background: #DBEAFE; color: #1E40AF; border: 1px solid #60A5FA; }
+    .badge-uk { background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; }
+    .hint-text {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* CANVAS + INSPECTOR SPLIT */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .workspace-grid.has-inspector {
+      grid-template-columns: 1fr 330px;
+    }
+    @media (max-width: 1100px) {
+      .workspace-grid.has-inspector {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canvas-card {
+      position: relative;
+      background: #FFFFFF;
+      background-image: radial-gradient(#E8DEC9 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: auto;
+      height: 73vh;
+      min-height: 520px;
+      cursor: grab;
+    }
+    .canvas-card.panning {
+      cursor: grabbing;
+    }
+    #diagramStage {
+      transform-origin: 0 0;
+      display: inline-block;
+      padding: 12px;
+    }
+    #diagramStage svg {
+      display: block;
+      user-select: none;
+    }
+    .entity-group {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .edge-group {
+      transition: opacity 0.15s ease;
+    }
+    .dimmed {
+      opacity: 0.22 !important;
+    }
+
+    /* INSPECTOR PANEL */
+    .inspector {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      height: 73vh;
+      min-height: 520px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .inspector[hidden] { display: none; }
+    .insp-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .insp-module {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+    .insp-head h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--brand);
+      word-break: break-word;
+    }
+    .insp-close {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .insp-close:hover { background: var(--surface-alt); color: var(--brand); }
+    .insp-section h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .insp-cols {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .insp-col {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid #EFE5D3;
+      font-size: 12px;
+    }
+    .insp-col-name {
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .insp-col-type {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .insp-rels {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .insp-rel {
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid #EFE5D3;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .insp-rel:hover {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+    .insp-rel strong { color: var(--brand); }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: #2B2220;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      .topbar, .toolbar, .info-strip, .inspector, .toast { display: none !important; }
+      body { background: #fff; }
+      .workspace-grid { display: block !important; }
+      .canvas-card {
+        border: 0;
+        box-shadow: none;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        background: #fff;
+      }
+      #diagramStage { transform: none !important; padding: 0; }
+      #diagramStage svg { width: 100%; height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="images/logo.png" alt="BaselTrack Logo" onerror="this.style.display='none'">
+      <div>
+        <h1>BaselTrack — Enterprise Crow's Foot ER Diagram</h1>
+        <small id="diagramSubtitle">8 Named Modules · 27 Entities · 31 Relationships · Pure Vector &amp; High-Res PNG Export</small>
+      </div>
+    </div>
+    <div class="actions">
+      <a href="index.html" class="btn">← Back to App</a>
+      <button type="button" class="btn btn-gold" id="dlPngBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PNG
+      </button>
+      <button type="button" class="btn btn-primary" id="dlSvgBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download SVG
+      </button>
+      <button type="button" class="btn" id="dlMmdBtn">Download .mmd</button>
+      <button type="button" class="btn" id="dlMdBtn">Download .md</button>
+      <button type="button" class="btn" id="printBtn">Print / PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="tabs" id="domainTabs"></div>
+      <div class="controls-right">
+        <div class="search-box">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="entitySearch" placeholder="Find table or column...">
+        </div>
+        <div class="zoom-controls">
+          <button type="button" class="zoom-btn" id="zoomOutBtn" title="Zoom out">−</button>
+          <span class="zoom-label" id="zoomLabel">100%</span>
+          <button type="button" class="zoom-btn" id="zoomInBtn" title="Zoom in">+</button>
+          <button type="button" class="zoom-btn" id="fitBtn" title="Fit diagram to screen">Fit</button>
+          <button type="button" class="zoom-btn" id="zoomResetBtn" title="Reset 100%">1:1</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-strip">
+      <div class="legend">
+        <strong>Crow's Foot Legend:</strong>
+        <span class="legend-item"><code>||</code> Mandatory One</span>
+        <span class="legend-item"><code>o|</code> Optional One</span>
+        <span class="legend-item"><code>|{</code> Mandatory Many</span>
+        <span class="legend-item"><code>o{</code> Optional Many</span>
+        <span class="legend-item"><span class="badge-chip badge-pk">PK</span> Primary Key</span>
+        <span class="legend-item"><span class="badge-chip badge-fk">FK</span> Foreign Key</span>
+        <span class="legend-item"><span class="badge-chip badge-uk">UK</span> Unique Key</span>
+      </div>
+      <span class="hint-text">Tip: Click any entity table to highlight relationships &amp; inspect columns. Drag canvas to pan.</span>
+    </div>
+
+    <div class="workspace-grid" id="workspaceGrid">
+      <div class="canvas-card" id="canvasCard">
+        <div id="diagramStage"></div>
+      </div>
+      <aside class="inspector" id="inspectorPanel" hidden>
+        <div class="insp-head">
+          <div>
+            <span class="insp-module" id="inspModule"></span>
+            <h2 id="inspTitle"></h2>
+          </div>
+          <button type="button" class="insp-close" id="inspClose" aria-label="Close inspector">×</button>
+        </div>
+        <div class="insp-section">
+          <h3>Columns &amp; Keys</h3>
+          <div class="insp-cols" id="inspCols"></div>
+        </div>
+        <div class="insp-section">
+          <h3>Relationships</h3>
+          <div class="insp-rels" id="inspRels"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         1. 8 NAMED BASELTRACK MODULES (matching js/navigation.js)
+         ========================================================= */
+      const MODULES = [
+        {
+          id: "user-access",
+          code: "MODULE 01",
+          name: "User & Access Management",
+          shortName: "01 · User & Access",
+          subtitle: "Roles & Employee Directory",
+          accent: "#9A2B4B",
+          headerBg: "#9A2B4B",
+          tintBg: "#FDF5F7",
+          border: "#E6BDC8",
+          box: { x: 40, y: 120, w: 690, h: 580 }
+        },
+        {
+          id: "configuration",
+          code: "MODULE 02",
+          name: "Configuration Management",
+          shortName: "02 · Configuration",
+          subtitle: "Modules, System Settings, Report Templates, Calendar & Audit Trail",
+          accent: "#A86814",
+          headerBg: "#A86814",
+          tintBg: "#FEF9EF",
+          border: "#E9D1A1",
+          box: { x: 770, y: 120, w: 1390, h: 580 }
+        },
+        {
+          id: "data-ingestion",
+          code: "MODULE 03",
+          name: "Data Ingestion",
+          shortName: "03 · Data Ingestion",
+          subtitle: "Source Systems, Automated Feeds & Execution Activity",
+          accent: "#1E5AA8",
+          headerBg: "#1E5AA8",
+          tintBg: "#F3F8FE",
+          border: "#BDD3F2",
+          box: { x: 40, y: 745, w: 690, h: 615 }
+        },
+        {
+          id: "data-quality",
+          code: "MODULE 04",
+          name: "Data Quality & Validation",
+          shortName: "04 · Data Quality",
+          subtitle: "Intake Files, Validation Runs, DQ Issues & Revalidation",
+          accent: "#0E7C7B",
+          headerBg: "#0E7C7B",
+          tintBg: "#F1FAFA",
+          border: "#B2DFDE",
+          box: { x: 770, y: 745, w: 720, h: 615 }
+        },
+        {
+          id: "basel-calculations",
+          code: "MODULE 05",
+          name: "Basel IV Calculations",
+          shortName: "05 · Basel IV Calc",
+          subtitle: "RWA, Liquidity, Capital Adequacy & Leverage Engines",
+          accent: "#4C49B0",
+          headerBg: "#4C49B0",
+          tintBg: "#F4F4FD",
+          border: "#C5C4EE",
+          box: { x: 1530, y: 745, w: 630, h: 615 }
+        },
+        {
+          id: "reconciliation",
+          code: "MODULE 06",
+          name: "Reconciliation",
+          shortName: "06 · Reconciliation",
+          subtitle: "Variance Analysis, Exceptions, Investigations, Evidence & Closure",
+          accent: "#B03A2E",
+          headerBg: "#B03A2E",
+          tintBg: "#FDF5F4",
+          border: "#EAC0BB",
+          box: { x: 40, y: 1405, w: 1450, h: 645 }
+        },
+        {
+          id: "report-management",
+          code: "MODULE 07",
+          name: "Report Management",
+          shortName: "07 · Report Mgmt",
+          subtitle: "Generated Regulatory Filings, Approval Workflow & Stage History",
+          accent: "#1B7A4B",
+          headerBg: "#1B7A4B",
+          tintBg: "#F2FAF6",
+          border: "#B6DFC9",
+          box: { x: 1530, y: 1405, w: 630, h: 645 }
+        },
+        {
+          id: "query-management",
+          code: "MODULE 08",
+          name: "Query Management",
+          shortName: "08 · Query Mgmt",
+          subtitle: "Regulatory Report Queries & Cross-Team Resolution",
+          accent: "#6F3B8E",
+          headerBg: "#6F3B8E",
+          tintBg: "#F9F4FC",
+          border: "#D8BEE8",
+          box: { x: 2200, y: 1405, w: 340, h: 645 }
+        }
+      ];
+
+      const MODULE_MAP = Object.fromEntries(MODULES.map(m => [m.id, m]));
+
+      /* =========================================================
+         2. 27 ENTITIES WITH EXACT COORDINATES & ATTRIBUTES
+         ========================================================= */
+      const CARD_W = 280;
+      const HEADER_H = 38;
+      const ROW_H = 22;
+      const CARD_PAD_B = 10;
+
+      const ENTITIES = [
+        // --- MODULE 01: USER & ACCESS MANAGEMENT ---
+        {
+          id: "ROLE",
+          moduleId: "user-access",
+          x: 72, y: 194,
+          cols: [
+            { name: "role_id", type: "string", key: "PK", note: "ROL001" },
+            { name: "role_key", type: "string", key: "UK", note: "superadmin, doa" },
+            { name: "role_name", type: "string" },
+            { name: "description", type: "string" },
+            { name: "status", type: "enum", note: "Active | Inactive" }
+          ]
+        },
+        {
+          id: "USER",
+          moduleId: "user-access",
+          x: 416, y: 194,
+          cols: [
+            { name: "user_id", type: "string", key: "PK", note: "USR001" },
+            { name: "username", type: "string", key: "UK", note: "EMP1001" },
+            { name: "full_name", type: "string" },
+            { name: "department", type: "string" },
+            { name: "email", type: "string" },
+            { name: "phone", type: "string" },
+            { name: "role_id", type: "string", key: "FK" },
+            { name: "status", type: "enum", note: "Active | Inactive" }
+          ]
+        },
+
+        // --- MODULE 02: CONFIGURATION MANAGEMENT ---
+        {
+          id: "APP_MODULE",
+          moduleId: "configuration",
+          x: 804, y: 194,
+          cols: [
+            { name: "id", type: "int", key: "PK" },
+            { name: "module_code", type: "string", key: "UK", note: "MOD-001" },
+            { name: "name", type: "string" },
+            { name: "status", type: "enum", note: "Active | Inactive" }
+          ]
+        },
+        {
+          id: "SYSTEM_CONFIG",
+          moduleId: "configuration",
+          x: 804, y: 468,
+          cols: [
+            { name: "config_code", type: "string", key: "PK", note: "CFG001" },
+            { name: "module_code", type: "string", key: "FK" },
+            { name: "config_name", type: "string" },
+            { name: "config_value", type: "string" },
+            { name: "status", type: "enum" },
+            { name: "description", type: "string" }
+          ]
+        },
+        {
+          id: "AUDIT_TRAIL",
+          moduleId: "configuration",
+          x: 1152, y: 444,
+          cols: [
+            { name: "log_id", type: "string", key: "PK", note: "LOG-001" },
+            { name: "module_name", type: "string" },
+            { name: "processed_by_user_id", type: "string", key: "FK" },
+            { name: "action", type: "enum", note: "Create | Update | Close | Upload" },
+            { name: "description", type: "string" },
+            { name: "previous_value", type: "string" },
+            { name: "new_value", type: "string" },
+            { name: "updated_time", type: "datetime" }
+          ]
+        },
+        {
+          id: "REPORT_TEMPLATE",
+          moduleId: "configuration",
+          x: 1500, y: 194,
+          cols: [
+            { name: "id", type: "int", key: "PK" },
+            { name: "template_code", type: "string", key: "UK", note: "B4C_001" },
+            { name: "name", type: "string" },
+            { name: "description", type: "string" },
+            { name: "version", type: "string", note: "v1.4" },
+            { name: "template_body", type: "text" },
+            { name: "status", type: "enum", note: "Active | Inactive" }
+          ]
+        },
+        {
+          id: "REPORTING_CALENDAR",
+          moduleId: "configuration",
+          x: 1848, y: 194,
+          cols: [
+            { name: "report_id", type: "string", key: "PK", note: "REP-001" },
+            { name: "template_code", type: "string", key: "FK" },
+            { name: "report_name", type: "string" },
+            { name: "regulator", type: "string", note: "RBI, EBA, PRA, ECB" },
+            { name: "reporting_period", type: "string", note: "Oct-2026 | Q3-2026" },
+            { name: "frequency", type: "enum", note: "Monthly | Quarterly" },
+            { name: "owner_team", type: "string", note: "Finance | Treasury | Risk" },
+            { name: "reviewer_team", type: "string" },
+            { name: "due_date", type: "date" },
+            { name: "status", type: "enum", note: "Draft | In Review | Approved | Submitted" }
+          ]
+        },
+
+        // --- MODULE 03: DATA INGESTION ---
+        {
+          id: "SOURCE_SYSTEM",
+          moduleId: "data-ingestion",
+          x: 72, y: 822,
+          cols: [
+            { name: "source_id", type: "string", key: "PK", note: "SRC001" },
+            { name: "name", type: "string" },
+            { name: "category", type: "enum" },
+            { name: "connection_type", type: "enum", note: "API | SFTP | DB" },
+            { name: "status", type: "enum" }
+          ]
+        },
+        {
+          id: "DATA_FEED",
+          moduleId: "data-ingestion",
+          x: 72, y: 1094,
+          cols: [
+            { name: "feed_id", type: "string", key: "PK", note: "FD001" },
+            { name: "source_id", type: "string", key: "FK" },
+            { name: "feed_name", type: "string" },
+            { name: "format", type: "enum", note: "CSV | JSON | XML" },
+            { name: "frequency", type: "enum" },
+            { name: "last_run", type: "datetime" },
+            { name: "records_count", type: "int" },
+            { name: "status", type: "enum" }
+          ]
+        },
+        {
+          id: "INGESTION_ACTIVITY",
+          moduleId: "data-ingestion",
+          x: 416, y: 1094,
+          cols: [
+            { name: "activity_id", type: "string", key: "PK" },
+            { name: "feed_id", type: "string", key: "FK" },
+            { name: "title", type: "string" },
+            { name: "detail", type: "string" },
+            { name: "executed_at", type: "datetime" }
+          ]
+        },
+
+        // --- MODULE 04: DATA QUALITY & VALIDATION ---
+        {
+          id: "INTAKE_FILE",
+          moduleId: "data-quality",
+          x: 804, y: 822,
+          cols: [
+            { name: "file_name", type: "string", key: "PK", note: "Credit_Risk.csv" },
+            { name: "feed_id", type: "string", key: "FK" },
+            { name: "record_count", type: "int" },
+            { name: "stage", type: "string" },
+            { name: "owner_team", type: "string" },
+            { name: "received_time", type: "datetime" }
+          ]
+        },
+        {
+          id: "VALIDATION_RUN",
+          moduleId: "data-quality",
+          x: 1176, y: 822,
+          cols: [
+            { name: "run_id", type: "string", key: "PK", note: "VR-210" },
+            { name: "feed_id", type: "string", key: "FK" },
+            { name: "file_name", type: "string", key: "FK" },
+            { name: "passed_count", type: "int" },
+            { name: "failed_count", type: "int" },
+            { name: "stage", type: "string" },
+            { name: "owner_team", type: "string" },
+            { name: "status", type: "enum" },
+            { name: "ready_for_next_step", type: "boolean" }
+          ]
+        },
+        {
+          id: "DQ_ISSUE",
+          moduleId: "data-quality",
+          x: 804, y: 1116,
+          cols: [
+            { name: "issue_id", type: "string", key: "PK", note: "DQ001" },
+            { name: "run_id", type: "string", key: "FK" },
+            { name: "file_or_feed", type: "string" },
+            { name: "owner_team", type: "string" },
+            { name: "status", type: "enum" },
+            { name: "history_timeline", type: "json" }
+          ]
+        },
+        {
+          id: "REVALIDATION_REQUEST",
+          moduleId: "data-quality",
+          x: 1176, y: 1116,
+          cols: [
+            { name: "reval_id", type: "string", key: "PK" },
+            { name: "run_id", type: "string", key: "FK" },
+            { name: "issue_id", type: "string", key: "FK" },
+            { name: "reason", type: "string", note: "Missing Field" },
+            { name: "corrected_by", type: "string" },
+            { name: "previous_failure_reason", type: "string" },
+            { name: "attempt_number", type: "int" },
+            { name: "status", type: "enum", note: "Awaiting | Passed | Failed" }
+          ]
+        },
+
+        // --- MODULE 05: BASEL IV CALCULATIONS ---
+        {
+          id: "CALCULATION_RESULT",
+          moduleId: "basel-calculations",
+          x: 1560, y: 822,
+          cols: [
+            { name: "calculation_id", type: "string", key: "PK", note: "CALC-001" },
+            { name: "validation_run_id", type: "string", key: "FK" },
+            { name: "bank_name", type: "string" },
+            { name: "calc_type", type: "enum", note: "RWA | Liq | Cap | Lev" },
+            { name: "reporting_period", type: "string" },
+            { name: "business_date", type: "date" },
+            { name: "execution_date", type: "datetime" },
+            { name: "primary_result", type: "string" },
+            { name: "status", type: "enum" }
+          ]
+        },
+        {
+          id: "CALCULATION_LINE_ITEM",
+          moduleId: "basel-calculations",
+          x: 1860, y: 822,
+          cols: [
+            { name: "item_id", type: "string", key: "PK" },
+            { name: "calculation_id", type: "string", key: "FK" },
+            { name: "risk_or_component", type: "string" },
+            { name: "exposure_type", type: "string" },
+            { name: "exposure_amount", type: "decimal" },
+            { name: "risk_weight_pct", type: "decimal" },
+            { name: "calculated_value", type: "decimal" }
+          ]
+        },
+
+        // --- MODULE 06: RECONCILIATION ---
+        {
+          id: "RECONCILIATION_RESULT",
+          moduleId: "reconciliation",
+          x: 72, y: 1480,
+          cols: [
+            { name: "risk_id", type: "string", key: "PK", note: "RSK002" },
+            { name: "calculation_id", type: "string", key: "FK" },
+            { name: "risk_type", type: "enum", note: "CREDIT | MARKET | OP | LIQ" },
+            { name: "metric", type: "string" },
+            { name: "reporting_period", type: "string" },
+            { name: "calculated_amount", type: "decimal" },
+            { name: "reported_amount", type: "decimal" },
+            { name: "variance_pct", type: "decimal" },
+            { name: "status", type: "enum", note: "MATCHED | UNMATCHED" }
+          ]
+        },
+        {
+          id: "VARIANCE_RESULT",
+          moduleId: "reconciliation",
+          x: 72, y: 1782,
+          cols: [
+            { name: "variance_id", type: "string", key: "PK" },
+            { name: "risk_id", type: "string", key: "FK" },
+            { name: "current_amount", type: "decimal" },
+            { name: "previous_amount", type: "decimal" },
+            { name: "variance_pct", type: "decimal" },
+            { name: "threshold_pct", type: "decimal" },
+            { name: "severity", type: "enum", note: "HIGH | MEDIUM | LOW" },
+            { name: "is_breach", type: "boolean" }
+          ]
+        },
+        {
+          id: "EXCEPTION_ITEM",
+          moduleId: "reconciliation",
+          x: 428, y: 1480,
+          cols: [
+            { name: "exception_id", type: "string", key: "PK", note: "EXC001" },
+            { name: "risk_id", type: "string", key: "FK" },
+            { name: "variance_id", type: "string", key: "FK" },
+            { name: "metric", type: "string" },
+            { name: "severity", type: "string" },
+            { name: "status", type: "enum", note: "OPEN | ASSIGNED | CLOSED" },
+            { name: "assigned_owner", type: "string" }
+          ]
+        },
+        {
+          id: "INVESTIGATION_CASE",
+          moduleId: "reconciliation",
+          x: 428, y: 1782,
+          cols: [
+            { name: "case_id", type: "string", key: "PK", note: "INV001" },
+            { name: "exception_id", type: "string", key: "FK" },
+            { name: "owner", type: "string" },
+            { name: "status", type: "enum" },
+            { name: "root_cause_description", type: "string" },
+            { name: "corrective_action", type: "string" }
+          ]
+        },
+        {
+          id: "EVIDENCE_DOCUMENT",
+          moduleId: "reconciliation",
+          x: 784, y: 1480,
+          cols: [
+            { name: "document_id", type: "string", key: "PK", note: "DOC001" },
+            { name: "case_id", type: "string", key: "FK" },
+            { name: "exception_id", type: "string", key: "FK" },
+            { name: "file_name", type: "string" },
+            { name: "document_type", type: "string" },
+            { name: "description", type: "string" },
+            { name: "uploaded_by", type: "string" },
+            { name: "status", type: "enum", note: "PENDING | VERIFIED | REJECTED" }
+          ]
+        },
+        {
+          id: "APPROVAL_CASE",
+          moduleId: "reconciliation",
+          x: 784, y: 1782,
+          cols: [
+            { name: "approval_id", type: "string", key: "PK", note: "APR001" },
+            { name: "exception_id", type: "string", key: "FK" },
+            { name: "case_id", type: "string", key: "FK" },
+            { name: "stage", type: "enum" },
+            { name: "status", type: "enum", note: "PENDING | APPROVED | CLOSED" },
+            { name: "decision", type: "enum" },
+            { name: "approver_name", type: "string" },
+            { name: "comments", type: "string" }
+          ]
+        },
+        {
+          id: "RECONCILIATION_AUDIT_LOG",
+          moduleId: "reconciliation",
+          x: 1140, y: 1782,
+          cols: [
+            { name: "audit_id", type: "string", key: "PK", note: "AUD001" },
+            { name: "module_name", type: "string" },
+            { name: "user_name", type: "string" },
+            { name: "action", type: "string" },
+            { name: "reference_id", type: "string" },
+            { name: "event_type", type: "enum" },
+            { name: "status", type: "string" },
+            { name: "timestamp", type: "datetime" }
+          ]
+        },
+
+        // --- MODULE 07: REPORT MANAGEMENT ---
+        {
+          id: "GENERATED_REPORT",
+          moduleId: "report-management",
+          x: 1554, y: 1480,
+          cols: [
+            { name: "generated_report_id", type: "string", key: "PK", note: "REG-CONS-001" },
+            { name: "calculation_id", type: "string", key: "FK" },
+            { name: "template_code", type: "string", key: "FK" },
+            { name: "report_name", type: "string" },
+            { name: "report_types", type: "string", note: "RWA, Liquidity, Capital" },
+            { name: "banks", type: "string" },
+            { name: "reporting_periods", type: "string" },
+            { name: "record_count", type: "int" },
+            { name: "status", type: "enum", note: "Draft | Generated" },
+            { name: "generated_at", type: "datetime" }
+          ]
+        },
+        {
+          id: "WORKFLOW_REPORT",
+          moduleId: "report-management",
+          x: 1864, y: 1480,
+          cols: [
+            { name: "report_code", type: "string", key: "PK", note: "REP-001" },
+            { name: "generated_report_id", type: "string", key: "FK" },
+            { name: "calendar_report_id", type: "string", key: "FK" },
+            { name: "report_name", type: "string" },
+            { name: "version", type: "string" },
+            { name: "current_stage", type: "enum" },
+            { name: "status", type: "enum" },
+            { name: "last_updated", type: "datetime" }
+          ]
+        },
+        {
+          id: "WORKFLOW_STAGE_HISTORY",
+          moduleId: "report-management",
+          x: 1864, y: 1782,
+          cols: [
+            { name: "history_id", type: "string", key: "PK" },
+            { name: "report_code", type: "string", key: "FK" },
+            { name: "stage_name", type: "string" },
+            { name: "actor_user", type: "string" },
+            { name: "action", type: "enum", note: "Submitted | Approved | Rework" },
+            { name: "action_date", type: "datetime" }
+          ]
+        },
+
+        // --- MODULE 08: QUERY MANAGEMENT ---
+        {
+          id: "REPORT_QUERY",
+          moduleId: "query-management",
+          x: 2230, y: 1480,
+          cols: [
+            { name: "query_id", type: "string", key: "PK", note: "QRY-2026-001" },
+            { name: "report_code", type: "string", key: "FK" },
+            { name: "raised_by_user_id", type: "string", key: "FK" },
+            { name: "assigned_team", type: "enum" },
+            { name: "priority", type: "enum", note: "High | Medium | Low" },
+            { name: "description", type: "string" },
+            { name: "status", type: "enum", note: "Open | In Progress | Closed" },
+            { name: "created_date", type: "date" }
+          ]
+        }
+      ];
+
+      ENTITIES.forEach(e => {
+        e.w = CARD_W;
+        e.h = HEADER_H + e.cols.length * ROW_H + CARD_PAD_B;
+      });
+      const ENTITY_MAP = Object.fromEntries(ENTITIES.map(e => [e.id, e]));
+
+      /* =========================================================
+         3. ALL 31 RELATIONSHIPS WITH CROW'S FOOT CARDINALITIES
+         Card codes: "1!" (||), "1?" (o|), "M!" (|{), "M?" (o{)
+         ========================================================= */
+      const RELATIONSHIPS = [
+        // Module 01: User & Access
+        { from: "ROLE", to: "USER", cardFrom: "1!", cardTo: "M?", label: "assigned to", fromSide: "right", toSide: "left" },
+
+        // Module 02: Configuration (and cross-links from User)
+        { from: "APP_MODULE", to: "SYSTEM_CONFIG", cardFrom: "1!", cardTo: "M?", label: "configured by", fromSide: "bottom", toSide: "top" },
+        { from: "REPORT_TEMPLATE", to: "REPORTING_CALENDAR", cardFrom: "1!", cardTo: "M?", label: "schedules", fromSide: "right", toSide: "left" },
+        { from: "USER", to: "AUDIT_TRAIL", cardFrom: "1!", cardTo: "M?", label: "triggers", fromSide: "bottom", toSide: "top", corridorY: 430, fromOffset: -30, toOffset: 0 },
+
+        // Module 03: Data Ingestion
+        { from: "SOURCE_SYSTEM", to: "DATA_FEED", cardFrom: "1!", cardTo: "M?", label: "supplies", fromSide: "bottom", toSide: "top" },
+        { from: "DATA_FEED", to: "INGESTION_ACTIVITY", cardFrom: "1!", cardTo: "M?", label: "logs", fromSide: "right", toSide: "left" },
+
+        // Module 03 -> Module 04
+        { from: "DATA_FEED", to: "INTAKE_FILE", cardFrom: "1!", cardTo: "M?", label: "delivers", fromSide: "right", toSide: "left", fromOffset: -36, toOffset: 0 },
+        { from: "DATA_FEED", to: "VALIDATION_RUN", cardFrom: "1!", cardTo: "M?", label: "validates", fromSide: "top", toSide: "top", corridorY: 726, fromOffset: 70, toOffset: -50 },
+
+        // Module 04: Data Quality & Validation
+        { from: "INTAKE_FILE", to: "VALIDATION_RUN", cardFrom: "1!", cardTo: "M?", label: "undergoes", fromSide: "right", toSide: "left" },
+        { from: "VALIDATION_RUN", to: "DQ_ISSUE", cardFrom: "1!", cardTo: "M?", label: "raises", fromSide: "bottom", toSide: "top", fromOffset: -50, toOffset: 40 },
+        { from: "VALIDATION_RUN", to: "REVALIDATION_REQUEST", cardFrom: "1!", cardTo: "M?", label: "triggers", fromSide: "bottom", toSide: "top", fromOffset: 30, toOffset: 30 },
+        { from: "DQ_ISSUE", to: "REVALIDATION_REQUEST", cardFrom: "1!", cardTo: "M?", label: "resolved via", fromSide: "right", toSide: "left" },
+
+        // Module 04 -> Module 05
+        { from: "VALIDATION_RUN", to: "CALCULATION_RESULT", cardFrom: "1!", cardTo: "M?", label: "feeds verified data", fromSide: "right", toSide: "left", fromOffset: -30, toOffset: -30 },
+
+        // Module 05: Basel IV Calculations
+        { from: "CALCULATION_RESULT", to: "CALCULATION_LINE_ITEM", cardFrom: "1!", cardTo: "M!", label: "composed of", fromSide: "right", toSide: "left" },
+
+        // Module 05 -> Module 06 & Module 07
+        { from: "CALCULATION_RESULT", to: "RECONCILIATION_RESULT", cardFrom: "1!", cardTo: "M?", label: "reconciled by", fromSide: "bottom", toSide: "top", corridorY: 1384, fromOffset: -40, toOffset: 20 },
+        { from: "CALCULATION_RESULT", to: "GENERATED_REPORT", cardFrom: "1!", cardTo: "M?", label: "compiled into", fromSide: "bottom", toSide: "top", fromOffset: 40, toOffset: -30 },
+
+        // Module 06: Reconciliation
+        { from: "RECONCILIATION_RESULT", to: "VARIANCE_RESULT", cardFrom: "1!", cardTo: "M?", label: "evaluated in", fromSide: "bottom", toSide: "top" },
+        { from: "RECONCILIATION_RESULT", to: "EXCEPTION_ITEM", cardFrom: "1!", cardTo: "M?", label: "flags", fromSide: "right", toSide: "left", fromOffset: -24, toOffset: -24 },
+        { from: "VARIANCE_RESULT", to: "EXCEPTION_ITEM", cardFrom: "1!", cardTo: "1?", label: "generates on breach", fromSide: "right", toSide: "left", corridorX: 390, fromOffset: -24, toOffset: 42 },
+        { from: "EXCEPTION_ITEM", to: "INVESTIGATION_CASE", cardFrom: "1!", cardTo: "1?", label: "investigated by", fromSide: "bottom", toSide: "top" },
+        { from: "EXCEPTION_ITEM", to: "EVIDENCE_DOCUMENT", cardFrom: "1!", cardTo: "M?", label: "links", fromSide: "right", toSide: "left", fromOffset: -24, toOffset: -24 },
+        { from: "INVESTIGATION_CASE", to: "EVIDENCE_DOCUMENT", cardFrom: "1!", cardTo: "M?", label: "supported by", fromSide: "right", toSide: "left", corridorX: 742, fromOffset: -24, toOffset: 44 },
+        { from: "EXCEPTION_ITEM", to: "APPROVAL_CASE", cardFrom: "1!", cardTo: "1?", label: "closed by", fromSide: "right", toSide: "left", corridorX: 758, fromOffset: 44, toOffset: -30 },
+        { from: "INVESTIGATION_CASE", to: "APPROVAL_CASE", cardFrom: "1!", cardTo: "1?", label: "reviewed in", fromSide: "right", toSide: "left", fromOffset: 24, toOffset: 24 },
+        { from: "APPROVAL_CASE", to: "RECONCILIATION_AUDIT_LOG", cardFrom: "1!", cardTo: "M?", label: "records", fromSide: "right", toSide: "left" },
+
+        // Module 02 -> Module 07 & Module 07 Internal
+        { from: "REPORT_TEMPLATE", to: "GENERATED_REPORT", cardFrom: "1!", cardTo: "M?", label: "formats", fromSide: "bottom", toSide: "top", corridorX: 1506, fromOffset: -50, toOffset: 40 },
+        { from: "REPORTING_CALENDAR", to: "WORKFLOW_REPORT", cardFrom: "1!", cardTo: "1?", label: "tracks deadline", fromSide: "right", toSide: "right", corridorX: 2178, fromOffset: 20, toOffset: -20 },
+        { from: "GENERATED_REPORT", to: "WORKFLOW_REPORT", cardFrom: "1!", cardTo: "1?", label: "submitted to", fromSide: "right", toSide: "left" },
+        { from: "WORKFLOW_REPORT", to: "WORKFLOW_STAGE_HISTORY", cardFrom: "1!", cardTo: "M!", label: "tracks approvals", fromSide: "bottom", toSide: "top" },
+
+        // Module 07 & Module 01 -> Module 08
+        { from: "WORKFLOW_REPORT", to: "REPORT_QUERY", cardFrom: "1!", cardTo: "M?", label: "has queries", fromSide: "right", toSide: "left", fromOffset: 24, toOffset: -24 },
+        { from: "USER", to: "REPORT_QUERY", cardFrom: "1!", cardTo: "M?", label: "raises", fromSide: "top", toSide: "right", corridorY: 106, corridorX: 2564, fromOffset: 0, toOffset: 0 }
+      ];
+
+      /* =========================================================
+         4. STATE & DOM REFS
+         ========================================================= */
+      let currentDomain = "all";
+      let zoom = 0.68;
+      let selectedEntityId = null;
+      let searchTerm = "";
+
+      const stage = document.getElementById("diagramStage");
+      const canvasCard = document.getElementById("canvasCard");
+      const workspaceGrid = document.getElementById("workspaceGrid");
+      const inspectorPanel = document.getElementById("inspectorPanel");
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
+      }
+
+      /* =========================================================
+         5. PURE SVG HELPERS
+         ========================================================= */
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function portPoint(entity, side, offset) {
+        offset = offset || 0;
+        const cx = entity.x + entity.w / 2;
+        const cy = entity.y + entity.h / 2;
+        if (side === "top") return { x: cx + offset, y: entity.y, dx: 0, dy: -1 };
+        if (side === "bottom") return { x: cx + offset, y: entity.y + entity.h, dx: 0, dy: 1 };
+        if (side === "left") return { x: entity.x, y: cy + offset, dx: -1, dy: 0 };
+        return { x: entity.x + entity.w, y: cy + offset, dx: 1, dy: 0 };
+      }
+
+      function buildEdgePath(rel, eFrom, eTo) {
+        const p1 = portPoint(eFrom, rel.fromSide, rel.fromOffset);
+        const p2 = portPoint(eTo, rel.toSide, rel.toOffset);
+        const pts = [p1];
+        const stub = 22;
+
+        if (rel.corridorX != null && rel.corridorY != null) {
+          // Special long route (e.g. USER -> REPORT_QUERY via top & right margin)
+          pts.push({ x: p1.x, y: rel.corridorY });
+          pts.push({ x: rel.corridorX, y: rel.corridorY });
+          pts.push({ x: rel.corridorX, y: p2.y });
+        } else if (rel.corridorX != null && (rel.fromSide === "right" || rel.fromSide === "left")) {
+          pts.push({ x: rel.corridorX, y: p1.y });
+          pts.push({ x: rel.corridorX, y: p2.y });
+        } else if (rel.corridorX != null && (rel.fromSide === "bottom" || rel.fromSide === "top")) {
+          const y1 = p1.y + p1.dy * stub;
+          const y2 = p2.y + p2.dy * stub;
+          pts.push({ x: p1.x, y: y1 });
+          pts.push({ x: rel.corridorX, y: y1 });
+          pts.push({ x: rel.corridorX, y: y2 });
+          pts.push({ x: p2.x, y: y2 });
+        } else if (rel.corridorY != null) {
+          pts.push({ x: p1.x, y: rel.corridorY });
+          pts.push({ x: p2.x, y: rel.corridorY });
+        } else if (rel.fromSide === "right" && rel.toSide === "left") {
+          const midX = (p1.x + p2.x) / 2;
+          pts.push({ x: midX, y: p1.y });
+          pts.push({ x: midX, y: p2.y });
+        } else if (rel.fromSide === "bottom" && rel.toSide === "top") {
+          const midY = (p1.y + p2.y) / 2;
+          pts.push({ x: p1.x, y: midY });
+          pts.push({ x: p2.x, y: midY });
+        } else {
+          pts.push({ x: p1.x + p1.dx * stub, y: p1.y + p1.dy * stub });
+          pts.push({ x: p2.x + p2.dx * stub, y: p2.y + p2.dy * stub });
+        }
+
+        pts.push(p2);
+
+        // Build clean SVG path string
+        let d = `M ${pts[0].x} ${pts[0].y}`;
+        for (let i = 1; i < pts.length; i++) {
+          d += ` L ${pts[i].x} ${pts[i].y}`;
+        }
+
+        // Compute label position at midpoint of middle segment
+        const midIdx = Math.floor((pts.length - 1) / 2);
+        const a = pts[midIdx];
+        const b = pts[midIdx + 1] || pts[midIdx];
+        return {
+          d,
+          p1,
+          p2,
+          labelPos: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
+        };
+      }
+
+      /* Draw Crow's Foot marker at point p pointing outward in direction (p.dx, p.dy) */
+      function drawCrowsFoot(p, card, color) {
+        const dx = p.dx;
+        const dy = p.dy;
+        // Perpendicular unit vector
+        const px = -dy;
+        const py = dx;
+        const out = [];
+
+        function line(d1, t1, d2, t2) {
+          const x1 = p.x + dx * d1 + px * t1;
+          const y1 = p.y + dy * d1 + py * t1;
+          const x2 = p.x + dx * d2 + px * t2;
+          const y2 = p.y + dy * d2 + py * t2;
+          out.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="1.8" stroke-linecap="round"/>`);
+        }
+        function circle(d) {
+          const cx = p.x + dx * d;
+          const cy = p.y + dy * d;
+          out.push(`<circle cx="${cx}" cy="${cy}" r="4.2" fill="#FFFFFF" stroke="${color}" stroke-width="1.8"/>`);
+        }
+
+        if (card === "1!") {
+          line(6, -6, 6, 6);
+          line(11, -6, 11, 6);
+        } else if (card === "1?") {
+          line(6, -6, 6, 6);
+          circle(14);
+        } else if (card === "M!") {
+          line(11, 0, 1, -6);
+          line(11, 0, 1, 6);
+          line(12, -6, 12, 6);
+        } else if (card === "M?") {
+          line(11, 0, 1, -6);
+          line(11, 0, 1, 6);
+          circle(16);
+        }
+        return out.join("");
+      }
+
+      function drawEntityCard(entity, mod, isExternal) {
+        const headerColor = isExternal ? "#5C534E" : mod.headerBg;
+        const borderColor = isExternal ? "#BDB2A4" : mod.accent;
+        const bgTint = isExternal ? "#FAF7F2" : "#FFFFFF";
+        const badgeLabel = isExternal ? `FROM ${mod.code}` : mod.code;
+
+        let svg = `<g class="entity-group" data-entity="${esc(entity.id)}">`;
+        // Card shadow + container
+        svg += `<rect x="${entity.x + 2}" y="${entity.y + 3}" width="${entity.w}" height="${entity.h}" rx="9" fill="rgba(43,34,32,0.08)"/>`;
+        svg += `<rect x="${entity.x}" y="${entity.y}" width="${entity.w}" height="${entity.h}" rx="9" fill="${bgTint}" stroke="${borderColor}" stroke-width="${isExternal ? '1.3' : '1.7'}" ${isExternal ? 'stroke-dasharray="5 3"' : ''}/>`;
+
+        // Header
+        svg += `<path d="M ${entity.x} ${entity.y + 9} Q ${entity.x} ${entity.y} ${entity.x + 9} ${entity.y} L ${entity.x + entity.w - 9} ${entity.y} Q ${entity.x + entity.w} ${entity.y} ${entity.x + entity.w} ${entity.y + 9} L ${entity.x + entity.w} ${entity.y + HEADER_H} L ${entity.x} ${entity.y + HEADER_H} Z" fill="${headerColor}"/>`;
+        svg += `<text x="${entity.x + 12}" y="${entity.y + 23}" fill="#FFFFFF" font-size="12.5" font-weight="800" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0.2">${esc(entity.id)}</text>`;
+
+        // Module chip inside entity header right
+        const chipW = badgeLabel.length * 5.8 + 12;
+        svg += `<rect x="${entity.x + entity.w - chipW - 8}" y="${entity.y + 10}" width="${chipW}" height="17" rx="4" fill="rgba(255,255,255,0.2)"/>`;
+        svg += `<text x="${entity.x + entity.w - chipW / 2 - 8}" y="${entity.y + 22}" fill="#FFFFFF" font-size="9.2" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">${esc(badgeLabel)}</text>`;
+
+        // Rows
+        entity.cols.forEach((col, idx) => {
+          const ry = entity.y + HEADER_H + idx * ROW_H;
+          if (idx > 0) {
+            svg += `<line x1="${entity.x + 1}" y1="${ry}" x2="${entity.x + entity.w - 1}" y2="${ry}" stroke="#F1E9DA" stroke-width="1"/>`;
+          }
+          let nameX = entity.x + 11;
+          if (col.key) {
+            const kStyle = col.key === "PK"
+              ? { fill: "#FEF3C7", stroke: "#D97706", text: "#92400E" }
+              : col.key === "FK"
+                ? { fill: "#DBEAFE", stroke: "#3B82F6", text: "#1E40AF" }
+                : { fill: "#F3E8FF", stroke: "#A855F7", text: "#6B21A8" };
+            svg += `<rect x="${nameX}" y="${ry + 4}" width="24" height="14" rx="3.5" fill="${kStyle.fill}" stroke="${kStyle.stroke}" stroke-width="0.9"/>`;
+            svg += `<text x="${nameX + 12}" y="${ry + 14}" fill="${kStyle.text}" font-size="8.8" font-weight="800" text-anchor="middle" font-family="Consolas, monospace">${col.key}</text>`;
+            nameX += 30;
+          }
+          const colDisplay = col.name.length > 22 ? col.name.slice(0, 21) + "…" : col.name;
+          svg += `<text x="${nameX}" y="${ry + 15}" fill="#231C1A" font-size="11.2" font-weight="${col.key === 'PK' ? '700' : '500'}" font-family="Segoe UI, Arial, sans-serif">${esc(colDisplay)}</text>`;
+          svg += `<text x="${entity.x + entity.w - 11}" y="${ry + 15}" fill="#7A6E66" font-size="10.2" text-anchor="end" font-family="Consolas, monospace">${esc(col.type)}</text>`;
+        });
+
+        svg += `</g>`;
+        return svg;
+      }
+
+      /* =========================================================
+         6. RENDER FULL ARCHITECTURE OR SINGLE MODULE VIEW
+         ========================================================= */
+      function buildDiagramSvg(domain) {
+        if (domain === "all") {
+          return buildFullSvg();
+        }
+        return buildModuleSvg(domain);
+      }
+
+      function buildFullSvg() {
+        const W = 2600;
+        const H = 2090;
+        let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+        svg += `<rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>`;
+
+        // Title Banner inside SVG (so PNG/SVG exports include complete title & module legend!)
+        svg += `<rect x="40" y="22" width="${W - 80}" height="74" rx="12" fill="#4A1626"/>`;
+        svg += `<text x="68" y="54" fill="#FFFFFF" font-size="24" font-weight="800" font-family="Segoe UI, Arial, sans-serif">BaselTrack — Enterprise Crow's Foot Entity-Relationship Diagram</text>`;
+        svg += `<text x="68" y="79" fill="#F4EBDD" font-size="13.5" font-weight="500" font-family="Segoe UI, Arial, sans-serif">8 Regulatory Operations Modules · 27 Entities · 31 Relationships · Primary Keys (PK), Foreign Keys (FK), Unique Keys (UK)</text>`;
+
+        // Legend pills inside right side of SVG banner
+        const legendX = W - 640;
+        svg += `<rect x="${legendX}" y="35" width="576" height="48" rx="8" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.22)"/>`;
+        svg += `<text x="${legendX + 18}" y="64" fill="#FFFFFF" font-size="12.5" font-weight="700" font-family="Consolas, monospace">|| One (Req)   o| One (Opt)   |{ Many (Req)   o{ Many (Opt)   [PK] [FK] [UK]</text>`;
+
+        // 1. Module Swimlane Boxes with Bold Module Names
+        MODULES.forEach(mod => {
+          const b = mod.box;
+          svg += `<g class="module-box" data-module="${esc(mod.id)}">`;
+          svg += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="14" fill="${mod.tintBg}" stroke="${mod.border}" stroke-width="2"/>`;
+          // Module Header Strip
+          svg += `<path d="M ${b.x} ${b.y + 14} Q ${b.x} ${b.y} ${b.x + 14} ${b.y} L ${b.x + b.w - 14} ${b.y} Q ${b.x + b.w} ${b.y} ${b.x + b.w} ${b.y + 14} L ${b.x + b.w} ${b.y + 52} L ${b.x} ${b.y + 52} Z" fill="${mod.headerBg}" fill-opacity="0.12"/>`;
+          svg += `<line x1="${b.x}" y1="${b.y + 52}" x2="${b.x + b.w}" y2="${b.y + 52}" stroke="${mod.border}" stroke-width="1.5"/>`;
+
+          // Module Badge Pill
+          svg += `<rect x="${b.x + 16}" y="${b.y + 13}" width="86" height="26" rx="6" fill="${mod.headerBg}"/>`;
+          svg += `<text x="${b.x + 59}" y="${b.y + 30}" fill="#FFFFFF" font-size="11.5" font-weight="800" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">${esc(mod.code)}</text>`;
+
+          // Module Name + Subtitle
+          svg += `<text x="${b.x + 114}" y="${b.y + 27}" fill="${mod.accent}" font-size="16" font-weight="800" font-family="Segoe UI, Arial, sans-serif">${esc(mod.name)}</text>`;
+          if (b.w >= 550) {
+            svg += `<text x="${b.x + 114}" y="${b.y + 44}" fill="#6E625B" font-size="11.5" font-weight="500" font-family="Segoe UI, Arial, sans-serif">${esc(mod.subtitle)}</text>`;
+          }
+          svg += `</g>`;
+        });
+
+        // Architecture Overview Callout in empty space top-right (x=2200, y=120, w=340, h=580)
+        svg += `<rect x="2200" y="120" width="340" height="580" rx="14" fill="#FAF5EC" stroke="#E6D9C3" stroke-width="2"/>`;
+        svg += `<text x="2224" y="156" fill="#4A1626" font-size="16" font-weight="800" font-family="Segoe UI, Arial, sans-serif">BASELTRACK DATA FLOW</text>`;
+        svg += `<text x="2224" y="176" fill="#6E625B" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">End-to-End Regulatory Pipeline</text>`;
+        svg += `<line x1="2224" y1="190" x2="2516" y2="190" stroke="#E6D9C3" stroke-width="1.5"/>`;
+        MODULES.forEach((m, idx) => {
+          const y = 216 + idx * 58;
+          const count = ENTITIES.filter(e => e.moduleId === m.id).length;
+          svg += `<rect x="2224" y="${y}" width="292" height="46" rx="8" fill="#FFFFFF" stroke="${m.border}" stroke-width="1.4"/>`;
+          svg += `<rect x="2224" y="${y}" width="6" height="46" rx="3" fill="${m.headerBg}"/>`;
+          svg += `<text x="2242" y="${y + 19}" fill="${m.accent}" font-size="12" font-weight="800" font-family="Segoe UI, Arial, sans-serif">${esc(m.code)} · ${esc(m.name)}</text>`;
+          svg += `<text x="2242" y="${y + 36}" fill="#6E625B" font-size="11" font-family="Segoe UI, Arial, sans-serif">${count} ${count === 1 ? 'Entity' : 'Entities'}</text>`;
+        });
+
+        // 2. Relationships (Edges)
+        RELATIONSHIPS.forEach((rel, idx) => {
+          const eFrom = ENTITY_MAP[rel.from];
+          const eTo = ENTITY_MAP[rel.to];
+          const sameMod = eFrom.moduleId === eTo.moduleId;
+          const modColor = sameMod ? MODULE_MAP[eFrom.moduleId].accent : "#5D4F49";
+          const route = buildEdgePath(rel, eFrom, eTo);
+
+          svg += `<g class="edge-group" data-from="${esc(rel.from)}" data-to="${esc(rel.to)}" data-idx="${idx}">`;
+          svg += `<path d="${route.d}" fill="none" stroke="${modColor}" stroke-width="${sameMod ? '1.9' : '1.7'}" ${sameMod ? '' : 'stroke-dasharray="6 4"'} stroke-linejoin="round"/>`;
+          svg += drawCrowsFoot(route.p1, rel.cardFrom, modColor);
+          svg += drawCrowsFoot(route.p2, rel.cardTo, modColor);
+
+          // Label pill
+          const lblW = rel.label.length * 6.1 + 14;
+          svg += `<rect x="${route.labelPos.x - lblW / 2}" y="${route.labelPos.y - 10}" width="${lblW}" height="19" rx="5" fill="#FFFFFF" stroke="${modColor}" stroke-opacity="0.35" stroke-width="1"/>`;
+          svg += `<text x="${route.labelPos.x}" y="${route.labelPos.y + 3}" fill="#3A2F2C" font-size="10.2" font-weight="600" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">${esc(rel.label)}</text>`;
+          svg += `</g>`;
+        });
+
+        // 3. Entity Cards
+        ENTITIES.forEach(entity => {
+          svg += drawEntityCard(entity, MODULE_MAP[entity.moduleId], false);
+        });
+
+        svg += `</svg>`;
+        return svg;
+      }
+
+      /* Focused single-module layout with external bridge entities */
+      function buildModuleSvg(moduleId) {
+        const mod = MODULE_MAP[moduleId];
+        const primary = ENTITIES.filter(e => e.moduleId === moduleId);
+        const primaryIds = new Set(primary.map(e => e.id));
+
+        const modRels = RELATIONSHIPS.filter(r => primaryIds.has(r.from) || primaryIds.has(r.to));
+        const extIds = new Set();
+        modRels.forEach(r => {
+          if (!primaryIds.has(r.from)) extIds.add(r.from);
+          if (!primaryIds.has(r.to)) extIds.add(r.to);
+        });
+        const externals = Array.from(extIds).map(id => ENTITY_MAP[id]);
+
+        // Auto-arrange cleanly in 2 rows (primary top/center, external bridges below or right)
+        const clones = new Map();
+        const cols = Math.min(3, Math.max(2, primary.length));
+        const gapX = 90;
+        const gapY = 76;
+        const startX = 60;
+        const startY = 175;
+
+        let curX = startX;
+        let curY = startY;
+        let rowMaxH = 0;
+        let maxRight = 980;
+
+        primary.forEach((e, i) => {
+          if (i > 0 && i % cols === 0) {
+            curX = startX;
+            curY += rowMaxH + gapY;
+            rowMaxH = 0;
+          }
+          const copy = Object.assign({}, e, { x: curX, y: curY });
+          clones.set(e.id, copy);
+          rowMaxH = Math.max(rowMaxH, copy.h);
+          maxRight = Math.max(maxRight, curX + copy.w + 60);
+          curX += copy.w + gapX;
+        });
+
+        let modBottom = curY + rowMaxH + 40;
+
+        if (externals.length) {
+          let exX = startX;
+          let exY = modBottom + 78;
+          let exRowH = 0;
+          externals.forEach((e, i) => {
+            if (i > 0 && i % 3 === 0) {
+              exX = startX;
+              exY += exRowH + 54;
+              exRowH = 0;
+            }
+            const copy = Object.assign({}, e, { x: exX, y: exY });
+            clones.set(e.id, copy);
+            exRowH = Math.max(exRowH, copy.h);
+            maxRight = Math.max(maxRight, exX + copy.w + 60);
+            exX += copy.w + gapX;
+          });
+          modBottom = exY + exRowH + 50;
+        }
+
+        const W = Math.max(1140, maxRight);
+        const H = Math.max(660, modBottom + 30);
+
+        let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+        svg += `<rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>`;
+
+        // Banner
+        svg += `<rect x="30" y="20" width="${W - 60}" height="74" rx="12" fill="${mod.headerBg}"/>`;
+        svg += `<text x="56" y="51" fill="#FFFFFF" font-size="21" font-weight="800" font-family="Segoe UI, Arial, sans-serif">${esc(mod.code)} — ${esc(mod.name)}</text>`;
+        svg += `<text x="56" y="75" fill="rgba(255,255,255,0.9)" font-size="13" font-family="Segoe UI, Arial, sans-serif">${esc(mod.subtitle)} · ${primary.length} Core Entities${externals.length ? ` · ${externals.length} Linked External Entities` : ''}</text>`;
+
+        // Module container around primary entities
+        const primBottom = Math.max(...primary.map(e => clones.get(e.id).y + clones.get(e.id).h)) + 34;
+        svg += `<rect x="30" y="116" width="${W - 60}" height="${primBottom - 116}" rx="14" fill="${mod.tintBg}" stroke="${mod.border}" stroke-width="2"/>`;
+        svg += `<text x="52" y="146" fill="${mod.accent}" font-size="14" font-weight="800" font-family="Segoe UI, Arial, sans-serif">${esc(mod.code)} · ${esc(mod.name.toUpperCase())}</text>`;
+
+        if (externals.length) {
+          svg += `<text x="52" y="${primBottom + 44}" fill="#6E625B" font-size="13" font-weight="800" font-family="Segoe UI, Arial, sans-serif">CONNECTED ENTITIES FROM OTHER MODULES</text>`;
+        }
+
+        // Route edges cleanly in single-module view
+        modRels.forEach((rel, idx) => {
+          const eFrom = clones.get(rel.from);
+          const eTo = clones.get(rel.to);
+          const sameMod = primaryIds.has(rel.from) && primaryIds.has(rel.to);
+          const color = sameMod ? mod.accent : "#6E625B";
+
+          // Pick clean sides based on relative positions
+          const fCx = eFrom.x + eFrom.w / 2;
+          const fCy = eFrom.y + eFrom.h / 2;
+          const tCx = eTo.x + eTo.w / 2;
+          const tCy = eTo.y + eTo.h / 2;
+          const dx = tCx - fCx;
+          const dy = tCy - fCy;
+          let fromSide, toSide;
+          if (Math.abs(dx) >= Math.abs(dy)) {
+            fromSide = dx >= 0 ? "right" : "left";
+            toSide = dx >= 0 ? "left" : "right";
+          } else {
+            fromSide = dy >= 0 ? "bottom" : "top";
+            toSide = dy >= 0 ? "top" : "bottom";
+          }
+          const offset = ((idx % 3) - 1) * 18;
+          const p1 = portPoint(eFrom, fromSide, offset);
+          const p2 = portPoint(eTo, toSide, offset);
+          let d, lx, ly;
+          if (fromSide === "right" || fromSide === "left") {
+            const midX = (p1.x + p2.x) / 2;
+            d = `M ${p1.x} ${p1.y} L ${midX} ${p1.y} L ${midX} ${p2.y} L ${p2.x} ${p2.y}`;
+            lx = midX;
+            ly = (p1.y + p2.y) / 2;
+          } else {
+            const midY = (p1.y + p2.y) / 2;
+            d = `M ${p1.x} ${p1.y} L ${p1.x} ${midY} L ${p2.x} ${midY} L ${p2.x} ${p2.y}`;
+            lx = (p1.x + p2.x) / 2;
+            ly = midY;
+          }
+
+          svg += `<g class="edge-group" data-from="${esc(rel.from)}" data-to="${esc(rel.to)}">`;
+          svg += `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.9" ${sameMod ? '' : 'stroke-dasharray="6 4"'}/>`;
+          svg += drawCrowsFoot(p1, rel.cardFrom, color);
+          svg += drawCrowsFoot(p2, rel.cardTo, color);
+          const lblW = rel.label.length * 6.2 + 14;
+          svg += `<rect x="${lx - lblW / 2}" y="${ly - 10}" width="${lblW}" height="19" rx="5" fill="#FFFFFF" stroke="${color}" stroke-opacity="0.35"/>`;
+          svg += `<text x="${lx}" y="${ly + 3}" fill="#2B2220" font-size="10.2" font-weight="600" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">${esc(rel.label)}</text>`;
+          svg += `</g>`;
+        });
+
+        primary.forEach(e => {
+          svg += drawEntityCard(clones.get(e.id), mod, false);
+        });
+        externals.forEach(e => {
+          svg += drawEntityCard(clones.get(e.id), MODULE_MAP[e.moduleId], true);
+        });
+
+        svg += `</svg>`;
+        return svg;
+      }
+
+      /* =========================================================
+         7. MERMAID SOURCE GENERATOR FOR .mmd & .md DOWNLOADS
+         ========================================================= */
+      function buildMermaidSource(domain) {
+        const targetMods = domain === "all" ? MODULES : [MODULE_MAP[domain]];
+        const targetIds = new Set(ENTITIES.filter(e => targetMods.some(m => m.id === e.moduleId)).map(e => e.id));
+        const cardMap = { "1!": "||", "1?": "o|", "M!": "|{", "M?": "o{" };
+        const lines = ["erDiagram"];
+
+        targetMods.forEach(mod => {
+          lines.push(`    %% =========================================================`);
+          lines.push(`    %% ${mod.code}: ${mod.name.toUpperCase()}`);
+          lines.push(`    %% =========================================================`);
+          ENTITIES.filter(e => e.moduleId === mod.id).forEach(e => {
+            lines.push(`    ${e.id} {`);
+            e.cols.forEach(c => {
+              const keyStr = c.key ? ` ${c.key}` : "";
+              const noteStr = c.note ? ` "${c.note}"` : "";
+              lines.push(`        ${c.type} ${c.name}${keyStr}${noteStr}`);
+            });
+            lines.push(`    }`);
+          });
+          lines.push("");
+        });
+
+        lines.push(`    %% RELATIONSHIPS`);
+        RELATIONSHIPS.forEach(r => {
+          if (domain === "all" || targetIds.has(r.from) || targetIds.has(r.to)) {
+            lines.push(`    ${r.from} ${cardMap[r.cardFrom]}--${cardMap[r.cardTo]} ${r.to} : "${r.label}"`);
+          }
+        });
+        return lines.join("\n");
+      }
+
+      /* =========================================================
+         8. UI INTERACTION: TABS, ZOOM, SEARCH, INSPECTOR, EXPORTS
+         ========================================================= */
+      function renderTabs() {
+        const tabsEl = document.getElementById("domainTabs");
+        let html = `<button type="button" class="tab active" data-domain="all">All 8 Modules (${ENTITIES.length})</button>`;
+        MODULES.forEach(m => {
+          html += `<button type="button" class="tab" data-domain="${esc(m.id)}"><span class="dot" style="background:${m.headerBg}"></span>${esc(m.shortName)}</button>`;
+        });
+        tabsEl.innerHTML = html;
+      }
+
+      function applyZoom() {
+        const svg = stage.querySelector("svg");
+        if (svg) {
+          const baseW = parseFloat(svg.getAttribute("width")) || 2600;
+          const baseH = parseFloat(svg.getAttribute("height")) || 2090;
+          svg.style.width = Math.round(baseW * zoom) + "px";
+          svg.style.height = Math.round(baseH * zoom) + "px";
+        }
+        document.getElementById("zoomLabel").textContent = Math.round(zoom * 100) + "%";
+      }
+
+      function fitToScreen() {
+        const svg = stage.querySelector("svg");
+        if (!svg) return;
+        const w = parseFloat(svg.getAttribute("width")) || 2600;
+        const h = parseFloat(svg.getAttribute("height")) || 2090;
+        const cw = canvasCard.clientWidth - 36;
+        const ch = canvasCard.clientHeight - 36;
+        zoom = +Math.max(0.28, Math.min(1.15, Math.min(cw / w, ch / h))).toFixed(2);
+        applyZoom();
+      }
+
+      function renderDiagram(domain) {
+        currentDomain = domain;
+        stage.innerHTML = buildDiagramSvg(domain);
+        if (domain === "all") {
+          fitToScreen();
+        } else {
+          zoom = 0.9;
+          fitToScreen();
+        }
+        applyHighlights();
+      }
+
+      function applyHighlights() {
+        const q = searchTerm.trim().toLowerCase();
+        const entityGroups = stage.querySelectorAll(".entity-group");
+        const edgeGroups = stage.querySelectorAll(".edge-group");
+
+        if (!selectedEntityId && !q) {
+          entityGroups.forEach(g => g.classList.remove("dimmed"));
+          edgeGroups.forEach(g => g.classList.remove("dimmed"));
+          return;
+        }
+
+        const matchedIds = new Set();
+        if (selectedEntityId) {
+          matchedIds.add(selectedEntityId);
+          RELATIONSHIPS.forEach(r => {
+            if (r.from === selectedEntityId) matchedIds.add(r.to);
+            if (r.to === selectedEntityId) matchedIds.add(r.from);
+          });
+        } else if (q) {
+          ENTITIES.forEach(e => {
+            const mod = MODULE_MAP[e.moduleId];
+            const hit =
+              e.id.toLowerCase().includes(q) ||
+              mod.name.toLowerCase().includes(q) ||
+              e.cols.some(c => c.name.toLowerCase().includes(q));
+            if (hit) matchedIds.add(e.id);
+          });
+        }
+
+        entityGroups.forEach(g => {
+          g.classList.toggle("dimmed", !matchedIds.has(g.dataset.entity));
+        });
+        edgeGroups.forEach(g => {
+          const active = selectedEntityId
+            ? g.dataset.from === selectedEntityId || g.dataset.to === selectedEntityId
+            : matchedIds.has(g.dataset.from) && matchedIds.has(g.dataset.to);
+          g.classList.toggle("dimmed", !active);
+        });
+      }
+
+      function openInspector(entityId) {
+        const entity = ENTITY_MAP[entityId];
+        if (!entity) return;
+        selectedEntityId = entityId;
+        const mod = MODULE_MAP[entity.moduleId];
+
+        const modEl = document.getElementById("inspModule");
+        modEl.textContent = `${mod.code} · ${mod.name}`;
+        modEl.style.background = mod.tintBg;
+        modEl.style.color = mod.accent;
+        modEl.style.border = `1px solid ${mod.border}`;
+
+        document.getElementById("inspTitle").textContent = entity.id;
+
+        document.getElementById("inspCols").innerHTML = entity.cols.map(c => {
+          const badge = c.key
+            ? `<span class="badge-chip badge-${c.key.toLowerCase()}">${c.key}</span>`
+            : "";
+          return `<div class="insp-col"><span class="insp-col-name">${badge}${esc(c.name)}</span><span class="insp-col-type">${esc(c.type)}</span></div>`;
+        }).join("");
+
+        const rels = RELATIONSHIPS.filter(r => r.from === entityId || r.to === entityId);
+        document.getElementById("inspRels").innerHTML = rels.map(r => {
+          const other = r.from === entityId ? r.to : r.from;
+          const dir = r.from === entityId ? `→ ${r.label} →` : `← ${r.label} ←`;
+          return `<div class="insp-rel" data-jump="${esc(other)}"><strong>${esc(entityId)}</strong> ${esc(dir)} <strong>${esc(other)}</strong></div>`;
+        }).join("") || `<div class="insp-rel">No relationships</div>`;
+
+        inspectorPanel.hidden = false;
+        workspaceGrid.classList.add("has-inspector");
+        applyHighlights();
+      }
+
+      function closeInspector() {
+        selectedEntityId = null;
+        inspectorPanel.hidden = true;
+        workspaceGrid.classList.remove("has-inspector");
+        applyHighlights();
+      }
+
+      /* =========================================================
+         9. ROCK-SOLID CLIENT-SIDE DOWNLOADS (SVG, PNG, MMD, MD)
+         ========================================================= */
+      function triggerDownload(filename, content, mimeType) {
+        const blob = content instanceof Blob ? content : new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function serializeCurrentSvg() {
+        const svgEl = stage.querySelector("svg");
+        if (!svgEl) return null;
+        const clone = svgEl.cloneNode(true);
+        clone.removeAttribute("style");
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        const w = parseInt(clone.getAttribute("width"), 10) || 2600;
+        const h = parseInt(clone.getAttribute("height"), 10) || 2090;
+        return {
+          w,
+          h,
+          xml: '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone)
+        };
+      }
+
+      document.getElementById("dlSvgBtn").addEventListener("click", () => {
+        const data = serializeCurrentSvg();
+        if (!data) {
+          showToast("Diagram is not ready yet.");
+          return;
+        }
+        triggerDownload(`baseltrack-er-diagram-${currentDomain}.svg`, data.xml, "image/svg+xml;charset=utf-8");
+        showToast(`Downloaded baseltrack-er-diagram-${currentDomain}.svg`);
+      });
+
+      document.getElementById("dlPngBtn").addEventListener("click", () => {
+        const btn = document.getElementById("dlPngBtn");
+        const data = serializeCurrentSvg();
+        if (!data) {
+          showToast("Diagram is not ready yet.");
+          return;
+        }
+
+        btn.disabled = true;
+        const prevText = btn.innerHTML;
+        btn.textContent = "Exporting PNG...";
+
+        const maxDim = 6000;
+        const scale = Math.min(2, maxDim / Math.max(data.w, data.h));
+        const canvasW = Math.round(data.w * scale);
+        const canvasH = Math.round(data.h * scale);
+
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = canvasW;
+            canvas.height = canvasH;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, canvasW, canvasH);
+            ctx.drawImage(img, 0, 0, canvasW, canvasH);
+
+            canvas.toBlob((pngBlob) => {
+              btn.disabled = false;
+              btn.innerHTML = prevText;
+              if (pngBlob) {
+                triggerDownload(`baseltrack-er-diagram-${currentDomain}.png`, pngBlob, "image/png");
+                showToast(`Downloaded high-res PNG (${canvasW}×${canvasH}px)`);
+              } else {
+                const dataUrl = canvas.toDataURL("image/png");
+                const a = document.createElement("a");
+                a.href = dataUrl;
+                a.download = `baseltrack-er-diagram-${currentDomain}.png`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                showToast(`Downloaded PNG (${canvasW}×${canvasH}px)`);
+              }
+            }, "image/png");
+          } catch (err) {
+            btn.disabled = false;
+            btn.innerHTML = prevText;
+            showToast("PNG export error: " + err.message);
+          }
+        };
+        img.onerror = () => {
+          btn.disabled = false;
+          btn.innerHTML = prevText;
+          showToast("Could not rasterize SVG to PNG.");
+        };
+
+        // Pure UTF-8 Base64 Data URI avoids file:// Blob tainting in Chrome
+        const base64 = btoa(unescape(encodeURIComponent(data.xml)));
+        img.src = "data:image/svg+xml;base64," + base64;
+      });
+
+      document.getElementById("dlMmdBtn").addEventListener("click", () => {
+        const code = buildMermaidSource(currentDomain);
+        triggerDownload(`baseltrack-er-diagram-${currentDomain}.mmd`, code + "\n", "text/plain;charset=utf-8");
+        showToast(`Downloaded baseltrack-er-diagram-${currentDomain}.mmd`);
+      });
+
+      document.getElementById("dlMdBtn").addEventListener("click", () => {
+        const code = buildMermaidSource(currentDomain);
+        const title = currentDomain === "all" ? "All 8 Modules" : MODULE_MAP[currentDomain].name;
+        const md = `# BaselTrack — Crow's Foot ER Diagram (${title})\n\n\`\`\`mermaid\n${code}\n\`\`\`\n`;
+        triggerDownload(`baseltrack-er-diagram-${currentDomain}.md`, md, "text/markdown;charset=utf-8");
+        showToast(`Downloaded baseltrack-er-diagram-${currentDomain}.md`);
+      });
+
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+      /* =========================================================
+         10. EVENT WIRING
+         ========================================================= */
+      renderTabs();
+
+      document.getElementById("domainTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab");
+        if (!btn) return;
+        document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === btn));
+        closeInspector();
+        renderDiagram(btn.dataset.domain);
+      });
+
+      document.getElementById("entitySearch").addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        if (selectedEntityId && searchTerm) {
+          selectedEntityId = null;
+          inspectorPanel.hidden = true;
+          workspaceGrid.classList.remove("has-inspector");
+        }
+        applyHighlights();
+      });
+
+      document.getElementById("zoomInBtn").addEventListener("click", () => {
+        zoom = Math.min(2, +(zoom + 0.12).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById("zoomOutBtn").addEventListener("click", () => {
+        zoom = Math.max(0.28, +(zoom - 0.12).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById("zoomResetBtn").addEventListener("click", () => {
+        zoom = 1;
+        applyZoom();
+      });
+      document.getElementById("fitBtn").addEventListener("click", fitToScreen);
+
+      stage.addEventListener("click", (e) => {
+        const group = e.target.closest(".entity-group");
+        if (group) {
+          openInspector(group.dataset.entity);
+        } else if (selectedEntityId) {
+          closeInspector();
+        }
+      });
+
+      document.getElementById("inspClose").addEventListener("click", closeInspector);
+      document.getElementById("inspRels").addEventListener("click", (e) => {
+        const item = e.target.closest("[data-jump]");
+        if (item && ENTITY_MAP[item.dataset.jump]) {
+          openInspector(item.dataset.jump);
+        }
+      });
+
+      // Drag-to-pan on canvas
+      let isPanning = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0, moved = false;
+      canvasCard.addEventListener("mousedown", (e) => {
+        if (e.target.closest(".entity-group")) return;
+        isPanning = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        scrollL = canvasCard.scrollLeft;
+        scrollT = canvasCard.scrollTop;
+        canvasCard.classList.add("panning");
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!isPanning) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+        canvasCard.scrollLeft = scrollL - dx;
+        canvasCard.scrollTop = scrollT - dy;
+      });
+      window.addEventListener("mouseup", () => {
+        if (!isPanning) return;
+        isPanning = false;
+        canvasCard.classList.remove("panning");
+      });
+
+      renderDiagram("all");
+      window.addEventListener("resize", () => {
+        if (currentDomain === "all") fitToScreen();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+exposure_id,source_id,feed_id,bank_name,reporting_period,business_date,risk_category,exposure_type,exposure_amount,risk_weight_pct,currency
+EXP-RWA-001,SRC002,FD002,HDFC Bank,Oct 2026,2026-11-10,Credit Risk,Corporate Loans,1000,75,INR
+EXP-RWA-002,SRC003,FD003,HDFC Bank,Oct 2026,2026-11-10,Market Risk,Trading Book,300,50,INR
+EXP-RWA-003,SRC001,FD005,HDFC Bank,Oct 2026,2026-11-10,Operational Risk,Business Operations,250,50,INR
+EXP-RWA-004,SRC002,FD002,ICICI Bank,Oct 2026,2026-11-10,Credit Risk,Corporate Loans,1400,75,INR
+EXP-RWA-005,SRC003,FD003,ICICI Bank,Oct 2026,2026-11-10,Market Risk,Trading Book,420,50,INR
+EXP-RWA-006,SRC001,FD005,ICICI Bank,Oct 2026,2026-11-10,Operational Risk,Business Operations,310,50,INR
+EXP-RWA-007,SRC002,FD002,SBI,Oct 2026,2026-11-10,Credit Risk,Corporate Loans,2200,75,INR
+EXP-RWA-008,SRC003,FD003,SBI,Oct 2026,2026-11-10,Market Risk,Trading Book,600,50,INR
+EXP-RWA-009,SRC001,FD005,SBI,Oct 2026,2026-11-10,Operational Risk,Business Operations,480,50,INR
+EXP-RWA-010,SRC002,FD002,HDFC Bank,Nov 2026,2026-11-20,Credit Risk,Corporate Loans,1150,75,INR
+EXP-RWA-011,SRC003,FD003,HDFC Bank,Nov 2026,2026-11-20,Market Risk,Trading Book,340,50,INR
+EXP-RWA-012,SRC001,FD005,HDFC Bank,Nov 2026,2026-11-20,Operational Risk,Business Operations,260,50,INR

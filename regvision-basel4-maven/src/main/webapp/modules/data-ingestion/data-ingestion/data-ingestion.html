@@ -1,0 +1,302 @@
+<section class="di-module" id="dataIngestionApp">
+  <div class="di-app">
+    <main class="di-main">
+      <header class="di-topbar">
+        <div>
+          <span class="di-breadcrumb">Bank Portal / Data Ingestion / <strong id="diBreadcrumbFeature">Source System Registration</strong></span>
+          <h1 id="diPageTitle">Source System Registration</h1>
+          <p class="di-page-desc" id="diPageDesc">Register and maintain systems that provide regulatory reporting data.</p>
+        </div>
+        <div class="di-top-right">
+          <span class="di-period">Reporting Period: Q4 2026</span>
+          <span class="di-user-chip">Data Operations</span>
+          <span class="di-status-pill">● System Operational</span>
+        </div>
+      </header>
+
+      <!-- SIX ASSIGNED FEATURES NAVIGATION -->
+      <nav class="di-module-nav" aria-label="Data Ingestion Sections">
+        <button type="button" class="di-nav-item active" data-section="source-registration">
+          <span>▣</span> Source System Registration
+        </button>
+        <button type="button" class="di-nav-item" data-section="feed-management">
+          <span>⇄</span> Data Feed Management
+        </button>
+        <button type="button" class="di-nav-item" data-section="scheduled-ingestion">
+          <span>◷</span> Scheduled Ingestion
+        </button>
+        <button type="button" class="di-nav-item" data-section="file-upload">
+          <span>⇧</span> File Upload / API Integration
+        </button>
+        <button type="button" class="di-nav-item" data-section="feed-monitoring">
+          <span>⌁</span> Feed Monitoring
+        </button>
+        <button type="button" class="di-nav-item" data-section="feed-dashboard">
+          <span>▦</span> Feed Status Dashboard
+        </button>
+      </nav>
+
+      <!-- SOURCE SYSTEM REGISTRATION -->
+      <section class="di-content-card di-screen active" id="source-registration">
+        <div class="di-section-heading">
+          <div>
+            <span class="di-section-number">01</span>
+            <h2>Source System Registration</h2>
+            <p>Register and maintain systems that provide regulatory reporting data.</p>
+          </div>
+          <button type="button" class="di-primary-btn" id="openSourceModalBtn">+ Register Source</button>
+        </div>
+
+        <div class="di-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Source ID</th>
+                <th>Source System</th>
+                <th>Category</th>
+                <th>Connection</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="sourceTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DATA FEED MANAGEMENT -->
+      <section class="di-content-card di-screen" id="feed-management" hidden>
+        <div class="di-section-heading">
+          <div>
+            <span class="di-section-number">02</span>
+            <h2>Data Feed Management</h2>
+            <p>Configure data feeds, source mapping, formats and ingestion frequency.</p>
+          </div>
+          <button type="button" class="di-primary-btn" id="openFeedModalBtn">+ Create Feed</button>
+        </div>
+
+        <div class="di-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feed ID</th>
+                <th>Feed Name</th>
+                <th>Source</th>
+                <th>Format</th>
+                <th>Frequency</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="feedTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SCHEDULED INGESTION -->
+      <section class="di-content-card di-screen" id="scheduled-ingestion" hidden>
+        <div class="di-section-heading">
+          <div>
+            <span class="di-section-number">03</span>
+            <h2>Scheduled Ingestion</h2>
+            <p>Manage planned execution schedules for automated data collection.</p>
+          </div>
+        </div>
+
+        <div class="di-schedule-grid">
+          <div class="di-schedule-box">
+            <span>Daily Ingestion</span>
+            <h3>02:00 AM</h3>
+            <small>Every business day</small>
+          </div>
+          <div class="di-schedule-box">
+            <span>Weekly Ingestion</span>
+            <h3>Sunday</h3>
+            <small>03:00 AM</small>
+          </div>
+          <div class="di-schedule-box">
+            <span>Monthly Ingestion</span>
+            <h3>1st Day</h3>
+            <small>04:00 AM</small>
+          </div>
+        </div>
+
+        <div class="di-action-row">
+          <label for="scheduleFeed">Select Feed</label>
+          <select id="scheduleFeed"></select>
+          <label for="scheduleFrequency">Frequency</label>
+          <select id="scheduleFrequency">
+            <option>Daily</option>
+            <option>Weekly</option>
+            <option>Monthly</option>
+          </select>
+          <button type="button" class="di-primary-btn" id="saveScheduleBtn">Save Schedule</button>
+        </div>
+        <p class="di-message" id="scheduleMessage"></p>
+      </section>
+
+      <!-- FILE UPLOAD / API -->
+      <section class="di-content-card di-screen" id="file-upload" hidden>
+        <div class="di-section-heading">
+          <div>
+            <span class="di-section-number">04</span>
+            <h2>File Upload / API Integration</h2>
+            <p>Import reporting data using supported file formats or configured API connections.</p>
+          </div>
+        </div>
+
+        <div class="di-upload-area">
+          <div class="di-upload-icon">⇧</div>
+          <h3>Upload Reporting Data</h3>
+          <p>Choose a CSV file to simulate data ingestion.</p>
+          <input type="file" id="dataFile" accept=".csv">
+          <button type="button" class="di-primary-btn" id="uploadFileBtn">Upload File</button>
+          <p class="di-message" id="uploadMessage"></p>
+        </div>
+
+        <div class="di-api-panel">
+          <div>
+            <strong>API Integration</strong>
+            <p>API connectivity configuration and testing status.</p>
+          </div>
+          <span class="di-status-pill di-warning" id="apiStatusPill">Demo Mode</span>
+          <button type="button" class="di-secondary-btn" id="testApiBtn">Test API Connection</button>
+        </div>
+        <p class="di-message" id="apiMessage"></p>
+      </section>
+
+      <!-- FEED MONITORING -->
+      <section class="di-content-card di-screen" id="feed-monitoring" hidden>
+        <div class="di-section-heading">
+          <div>
+            <span class="di-section-number">05</span>
+            <h2>Feed Monitoring</h2>
+            <p>Track ingestion execution, record counts, delays and failures.</p>
+          </div>
+          <button type="button" class="di-secondary-btn" id="refreshFeedsBtn">↻ Refresh</button>
+        </div>
+
+        <div class="di-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feed ID</th>
+                <th>Source</th>
+                <th>Last Execution</th>
+                <th>Records</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="monitorTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FEED STATUS DASHBOARD -->
+      <section class="di-screen" id="feed-dashboard" hidden>
+        <!-- KPI CARDS -->
+        <section class="di-kpi-grid">
+          <div class="di-kpi-card">
+            <span>Registered Sources</span>
+            <h2 id="sourceCount">4</h2>
+            <small>Connected source systems</small>
+          </div>
+          <div class="di-kpi-card">
+            <span>Active Data Feeds</span>
+            <h2 id="feedCount">5</h2>
+            <small>Configured ingestion feeds</small>
+          </div>
+          <div class="di-kpi-card">
+            <span>Records Received</span>
+            <h2 id="recordCount">1,24,580</h2>
+            <small>Total ingested records</small>
+          </div>
+          <div class="di-kpi-card">
+            <span>Feed Health</span>
+            <h2 id="healthValue">80%</h2>
+            <small>Successful feed executions</small>
+          </div>
+        </section>
+
+        <section class="di-content-card">
+          <div class="di-section-heading">
+            <div>
+              <span class="di-section-number">06</span>
+              <h2>Feed Status Dashboard</h2>
+              <p>Consolidated view of ingestion activity and feed execution health.</p>
+            </div>
+          </div>
+
+          <div class="di-dashboard-grid">
+            <div class="di-dashboard-panel">
+              <h3>Feed Status Distribution</h3>
+              <div id="statusDistribution"></div>
+            </div>
+            <div class="di-dashboard-panel">
+              <h3>Recent Ingestion Activity</h3>
+              <div id="recentActivity"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="di-footer">
+        BaselTrack | Basel IV Regulatory Reporting
+        <span>Data Ingestion Module · Demonstration Environment</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- SOURCE MODAL -->
+  <div class="di-modal" id="sourceModal" role="dialog" aria-modal="true" aria-labelledby="sourceModalTitle">
+    <div class="di-modal-box">
+      <button type="button" class="di-close-btn" data-close-modal="sourceModal" aria-label="Close">×</button>
+      <h2 id="sourceModalTitle">Register Source System</h2>
+      <label for="newSourceName">Source System Name</label>
+      <input id="newSourceName" placeholder="e.g. Core Banking System">
+      <label for="newSourceCategory">Category</label>
+      <select id="newSourceCategory">
+        <option>Core Banking</option>
+        <option>Loans</option>
+        <option>Treasury</option>
+        <option>Finance</option>
+        <option>Risk Management</option>
+      </select>
+      <label for="newSourceConnection">Connection Type</label>
+      <select id="newSourceConnection">
+        <option>Database</option>
+        <option>API</option>
+        <option>SFTP</option>
+        <option>File Upload</option>
+      </select>
+      <p class="di-message di-error" id="sourceModalError"></p>
+      <button type="button" class="di-primary-btn di-full-btn" id="registerSourceBtn">Register Source</button>
+    </div>
+  </div>
+
+  <!-- FEED MODAL -->
+  <div class="di-modal" id="feedModal" role="dialog" aria-modal="true" aria-labelledby="feedModalTitle">
+    <div class="di-modal-box">
+      <button type="button" class="di-close-btn" data-close-modal="feedModal" aria-label="Close">×</button>
+      <h2 id="feedModalTitle">Create Data Feed</h2>
+      <label for="newFeedName">Feed Name</label>
+      <input id="newFeedName" placeholder="e.g. Loan Exposure Feed">
+      <label for="newFeedSource">Source System</label>
+      <select id="newFeedSource"></select>
+      <label for="newFeedFormat">Data Format</label>
+      <select id="newFeedFormat">
+        <option>CSV</option>
+        <option>JSON</option>
+        <option>XML</option>
+      </select>
+      <label for="newFeedFrequency">Frequency</label>
+      <select id="newFeedFrequency">
+        <option>Daily</option>
+        <option>Weekly</option>
+        <option>Monthly</option>
+      </select>
+      <p class="di-message di-error" id="feedModalError"></p>
+      <button type="button" class="di-primary-btn di-full-btn" id="createFeedBtn">Create Feed</button>
+    </div>
+  </div>
+</section>
